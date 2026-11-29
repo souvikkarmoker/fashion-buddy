@@ -13,6 +13,73 @@
 
 /* Logo visibility fix: remove blend modes that darken/disappear on black */
 .logo{display:inline-flex;align-items:center;justify-content:center;background:#f8f8f5;padding:7px 12px;border-radius:12px;box-shadow:0 0 0 1px #c5ff3930,0 5px 18px #0005;flex-shrink:0}.logo img{display:block;width:150px;height:44px;object-fit:contain;mix-blend-mode:normal!important;filter:none!important;opacity:1;transition:transform .25s}.logo:hover img{transform:scale(1.025)}footer img{display:block;width:145px;height:auto;max-height:70px;object-fit:contain;background:#f8f8f5;padding:8px;border-radius:10px;mix-blend-mode:normal!important;filter:none!important;opacity:1}@media(max-width:520px){.logo img{width:130px;height:38px}.logo{padding:5px 8px}}
+
+/* FASHION BUDDY — editorial black & gold redesign */
+:root{--bg:#080808;--panel:#11110f;--text:#f7f4ec;--muted:#aaa69a;--lime:#f3c744;--line:#302a1b;--gold:#f3c744;--gold-soft:#ffe7a0}
+body{background:radial-gradient(ellipse at 50% -15%,#29200d 0,transparent 38%),var(--bg);color:var(--text);letter-spacing:.005em}
+::selection{background:#f3c744;color:#080808}
+.announcement{background:#e8bd3d;color:#151109;font-weight:800;letter-spacing:.16em;padding:11px 12px}
+.nav{position:sticky;top:0;z-index:20;background:#090909eF;backdrop-filter:blur(16px);border-bottom:1px solid #f3c74435;padding:13px 0}
+.navlinks{gap:clamp(12px,2vw,26px);font-size:13px;font-weight:700}
+.navlinks a{transition:color .2s}
+.navlinks a:hover{color:var(--gold)}
+.logo{background:#f8f8f5;border:1px solid #f3c74480;box-shadow:0 0 24px #f3c74412}
+.pill{background:linear-gradient(135deg,#ffe69a,#e8b82e 55%,#c58d17);color:#100d05;border-radius:8px;padding:14px 22px;box-shadow:0 8px 26px #d9a72a20;letter-spacing:.015em}
+.pill:hover{box-shadow:0 12px 32px #e8bd3d40;transform:translateY(-3px)}
+.ghost{border:1px solid #8e7334;color:#f4e5bb;border-radius:8px;background:#17130b}
+.hero{position:relative;min-height:560px;margin:26px auto 32px;border:1px solid #8d6b22;border-radius:4px;background:linear-gradient(90deg,#050505f5 0%,#080806e8 39%,#09090938 100%),url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1800&q=85') center/cover;box-shadow:0 24px 80px #0009}
+.hero:before{content:'FB / PREMIUM CUSTOM APPAREL';position:absolute;right:28px;top:24px;color:#f4d77f;font-size:10px;letter-spacing:.24em;font-weight:800;writing-mode:vertical-rl}
+.hero-content{padding:clamp(32px,7vw,86px);max-width:740px}
+.eyebrow{color:var(--gold);letter-spacing:.25em;font-size:11px}
+.hero h1{font-size:clamp(54px,9vw,112px);line-height:.88;letter-spacing:-.075em;margin:24px 0}
+.hero h1 em{color:var(--gold);text-shadow:0 5px 35px #e8bd3d25}
+.hero p{font-size:16px;color:#d3cdbd;max-width:490px}
+.category-strip{gap:10px;margin:30px 0 48px}
+.category{position:relative;min-height:145px;background:linear-gradient(145deg,#17150f,#0d0d0c);border:1px solid #39301c;border-radius:3px;padding:20px;overflow:hidden}
+.category:after{content:'';position:absolute;width:70px;height:70px;right:-28px;bottom:-28px;border:1px solid #e8bd3d50;transform:rotate(45deg)}
+.category span{color:var(--gold);font-size:26px}
+.category b{font-family:'Space Grotesk';font-size:15px}
+.category small{color:var(--gold);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:10px}
+section{padding:34px 0}
+.section-head{margin-bottom:26px}
+.section-head h2{font-size:clamp(34px,5vw,54px);letter-spacing:-.06em}
+.section-head h2 em,.section-head h2 span{color:var(--gold)!important}
+.section-head p{color:#aaa69a}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.product{background:linear-gradient(155deg,#171612,#0d0d0c 75%);border:1px solid #332d20;border-radius:3px;box-shadow:0 12px 30px #0004}
+.product:hover{border-color:#d7aa37;box-shadow:0 20px 48px #0008,0 0 0 1px #e8bd3d20}
+.product img{aspect-ratio:4/4.7;background:#191714}
+.product-info{padding:19px}
+.product-info h3{font-family:'Space Grotesk';font-size:18px;letter-spacing:-.025em}
+.product-info p{color:#aaa69a;line-height:1.6}
+.price-now,.new-price{color:var(--gold)}
+.discount-tag,.discount{background:#f3c744;color:#171107;border-radius:3px}
+.product-info .pill{width:100%;border-radius:4px;padding:12px}
+.custom{position:relative;overflow:hidden;border:1px solid #9c782c;border-radius:3px;background:linear-gradient(105deg,#211a0b,#11100c 65%,#18130a);padding:clamp(25px,5vw,54px);margin:48px 0}
+.custom:after{content:'CUSTOM';position:absolute;right:2%;bottom:-35px;font-family:'Space Grotesk';font-size:clamp(70px,15vw,180px);font-weight:700;letter-spacing:-.08em;color:#f3c74409;pointer-events:none}
+.custom h2{font-size:clamp(34px,5vw,58px);letter-spacing:-.06em}
+.custom h2 span{color:var(--gold)!important}
+.custom p{color:#c3bcaa}
+.custom .pill{position:relative;z-index:1;white-space:nowrap}
+.trust{gap:12px}
+.trust-item{background:linear-gradient(145deg,#15140f,#0d0d0c);border:1px solid #342d1e;border-radius:3px;padding:22px}
+.trust-item strong{color:var(--gold);font-family:'Space Grotesk'}
+.trust-item small{color:#aaa69a;line-height:1.6}
+.order-box{background:linear-gradient(145deg,#17150f,#0b0b0a);border:1px solid #8e6c27;border-radius:3px;padding:clamp(20px,4vw,38px)}
+.order-box input,.order-box textarea,.order-box select{background:#090908;border:1px solid #403722;border-radius:4px;color:#f7f4ec}
+.order-box input:focus,.order-box textarea:focus,.order-box select:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+.order-box h2{font-size:32px}
+.size-tabs .ghost{padding:13px 18px}
+.size-tab.active{background:var(--gold);color:#100d05;border-color:var(--gold)}
+.size-chart-wrap{background:#11100c}
+.size-chart-wrap h3{color:var(--gold)!important}
+.size-chart-wrap th{background:#211b0d!important;color:var(--gold)!important}
+footer{border-top:1px solid #8e6c274d;color:#aaa69a;padding-top:38px}
+footer a:hover{color:var(--gold)}
+.reveal{transform:translateY(18px)}
+@media(max-width:800px){.hero{min-height:470px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.category-strip{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.announcement{font-size:9px;letter-spacing:.1em}.nav{padding:10px 0}.hero{min-height:440px;margin:16px auto 24px;background-position:58% center}.hero:before{right:12px;top:15px;font-size:8px}.hero-content{padding:36px 22px}.hero h1{font-size:clamp(51px,14vw,70px)}.hero p{font-size:14px}.category-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.category{min-height:126px;padding:15px}.category:last-child{grid-column:span 2}.grid{gap:10px}.product-info{padding:12px}.product-info h3{font-size:14px;line-height:1.35}.product-info p{font-size:12px}.price-now,.new-price{font-size:17px}.product-info .pill{font-size:12px;padding:10px 8px}.custom{margin:32px 0}.custom .pill{white-space:normal}.trust{gap:8px}.trust-item{padding:14px}.trust-item strong{font-size:13px}.trust-item small{font-size:11px}.order-box{padding:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style></head>
 <body><div class="announcement">✦ PREMIUM CUSTOM APPAREL · DELIVERY AVAILABLE ACROSS BANGLADESH ✦</div>
 <header class="wrap nav"><a class="logo" href="#"><img src="logo-full.png" alt="Fashion Buddy logo"></a><nav class="navlinks"><a href="#">Home</a><a href="#collection">Collection</a><a href="#size-chart">Size Chart</a><a href="#order-rules">Order Rules</a><a href="#custom">Custom Design</a><a href="#about">Why Fashion Buddy</a></nav><a class="pill" href="https://www.facebook.com/share/1A9A6SuVub/">Order / Contact ↗</a></header>
