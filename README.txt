@@ -1,5 +1,1 @@
-Fashion Buddy website package
-
-Upload the complete contents of this folder to the root of your Cloudflare Pages GitHub repository. Keep the images/ folder alongside index.html.
-
-Includes three user-supplied long-sleeve jersey photos in the Featured Apparel gallery. Other apparel cards use sample remote imagery.
+Fashion Buddy concept redesign. Replace repository index.html with this file to preview. Sample imagery and prices are illustrative, and should be replaced/confirmed before launch.
