@@ -1,20 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://fashionbuddy.pages.dev/</loc>
     <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    <image:image><image:loc>https://fashionbuddy.pages.dev/FC-Barcelona-Full-Sleeve-Home-Authentic-Jersey-2026-27.jpg</image:loc><image:title>FC Barcelona Home Jersey 2026/27</image:title></image:image>
-    <image:image><image:loc>https://fashionbuddy.pages.dev/jersey-barca-away.jpg</image:loc><image:title>FC Barcelona Away Jersey</image:title></image:image>
-    <image:image><image:loc>https://fashionbuddy.pages.dev/FB_IMG_1795373551751.jpg</image:loc><image:title>The Caption Custom Football Team Jersey</image:title></image:image>
-    <image:image><image:loc>https://fashionbuddy.pages.dev/team-tshirt.jpg</image:loc><image:title>Custom Team T-Shirts</image:title></image:image>
-    <image:image><image:loc>https://fashionbuddy.pages.dev/jersey-wpcp-model.jpg</image:loc><image:title>Wedding Photographer and Cinematographer Jerseys</image:title></image:image>
-    <image:image><image:loc>https://fashionbuddy.pages.dev/tracksuit-blue.jpg</image:loc><image:title>Custom Tracksuits</image:title></image:image>
-    <image:image><image:loc>https://fashionbuddy.pages.dev/tracksuit-colors.jpg</image:loc><image:title>Tracksuit Colour Options</image:title></image:image>
-    <image:image><image:loc>https://fashionbuddy.pages.dev/varsity-jacket.jpg</image:loc><image:title>Custom Varsity Jackets</image:title></image:image>
-    <image:image><image:loc>https://fashionbuddy.pages.dev/team-cap.jpg</image:loc><image:title>Custom Team Caps</image:title></image:image>
-    <image:image><image:loc>https://fashionbuddy.pages.dev/hoodie-grey.jpg</image:loc><image:title>Premium Hoodies</image:title></image:image>
   </url>
 </urlset>
