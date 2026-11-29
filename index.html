@@ -7,7 +7,8 @@
 <link rel="icon" href="/logo.png" type="image/png">
 <link rel="canonical" href="https://fashionbuddy.pages.dev/">
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1280&q=70&fm=webp">
+<link rel="preload" as="image" fetchpriority="high" media="(min-width: 769px)" href="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1280&q=70&fm=webp">
+<link rel="preload" as="image" fetchpriority="high" media="(max-width: 768px)" href="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=640&q=65&fm=webp">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_BD">
 <meta property="og:site_name" content="Fashion Buddy">
@@ -148,6 +149,8 @@ footer:before{content:"";position:absolute;top:-1px;left:0;width:90px;height:1px
 /* PERFORMANCE: defer offscreen rendering and reduce decorative work on mobile */
 @media (max-width: 768px) and (prefers-reduced-motion: no-preference){.hero,.hero:after,.eyebrow{animation:none!important}.product:hover img{transform:none!important;filter:none!important}.pill:hover{transform:none!important;box-shadow:none!important}}
 @media (min-width: 769px){#order-rules,#faq,#about,#facebook-video-showcase,#customer-reviews{content-visibility:auto;contain-intrinsic-size:auto 700px}}
+
+@media (max-width: 768px) { .hero { background-image: linear-gradient(90deg, rgba(5,5,5,.96) 0%, rgba(8,8,6,.91) 39%, rgba(9,9,9,.22) 100%), url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=640&q=65&fm=webp") !important; } }
 </style></head>
 <body><div class="announcement">✦ PREMIUM CUSTOM APPAREL · DELIVERY AVAILABLE ACROSS BANGLADESH ✦</div>
 <header class="wrap nav"><a class="logo" href="#"><img src="logo-full.png" alt="Fashion Buddy logo"></a><nav class="navlinks"><a href="#">Home</a><a href="#collection">Collection</a><a href="#size-chart">Size Chart</a><a href="#order-rules">Order Rules</a><a href="#custom">Custom Design</a><a href="#about">Why Fashion Buddy</a><a href="/advertise.html">Advertise</a></nav><a class="pill" href="https://www.facebook.com/share/1A9A6SuVub/">Order / Contact ↗</a></header>
