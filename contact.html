@@ -27,4 +27,56 @@ main>.hero,main>.panel,main>article{animation:fbRise .65s ease both}
 @media(max-width:600px){.hero{border-radius:16px;margin:18px 0 22px;padding:34px 22px}.btn,a.btn,.btn2{display:inline-flex;align-items:center;justify-content:center;margin:8px 5px 0 0}article,.panel{padding:19px!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
-</style></head><body><header class="top"><div class="wrap"><strong>FASHION BUDDY</strong><span style="float:right"><a href="/">← Home</a></span></div></header><main class="wrap"><header class="hero"><span class="eyebrow">WEAR YOUR IDENTITY</span><h1>Let's talk about your next order.</h1><p>For product questions, custom orders, sponsorship proposals or business enquiries, contact our team.</p></header><article><h2>WhatsApp</h2><p>Message Fashion Buddy at <strong>01867384712</strong>. Share your product, quantity, size breakdown, design idea and delivery area for a faster response.</p><a class="btn" href="https://wa.me/8801867384712">Start WhatsApp chat</a></article><article><h2>Facebook</h2><p>Follow our page and send a message for product updates and order support.</p><a class="btn" href="https://www.facebook.com/share/1A9A6SuVub/">Visit Fashion Buddy on Facebook</a></article><article><h2>Business enquiries</h2><p>For sponsorships, brand placements, collaborations and affiliate partnerships, send a WhatsApp message with the subject “Business Partnership”.</p></article><p><a class="btn" href="https://wa.me/8801867384712?text=Hello%20Fashion%20Buddy">Chat on WhatsApp</a><a class="btn" href="/">Explore Collection</a></p></main><footer><div class="wrap">© Fashion Buddy · Premium Custom Apparel, Bangladesh<div class="links"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/advertise.html">Advertise</a><a href="/affiliate-disclosure.html">Affiliate Disclosure</a></div></div></footer></body></html>
+
+/* FB UNIFIED NETLIFY-INSPIRED DESIGN — shared premium system */
+:root{--fb-bg:#080b13;--fb-surface:#111827;--fb-surface-2:#151d2d;--fb-gold:#d4af37;--fb-gold-light:#f0d47a;--fb-ink:#f7f4ec;--fb-muted:#b7b8c0;--fb-line:rgba(212,175,55,.24);--fb-shadow:0 18px 48px rgba(0,0,0,.28)}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font-family:"Poppins",system-ui,sans-serif!important;background:radial-gradient(900px 500px at 100% 0%,rgba(212,175,55,.075),transparent 60%),radial-gradient(800px 500px at 0% 40%,rgba(212,175,55,.045),transparent 55%),var(--fb-bg)!important;color:var(--fb-ink)!important;line-height:1.7}
+h1,h2,h3,h4,.section-head h2,.custom h2,.logo,.top strong{font-family:"Cinzel",Georgia,serif!important}
+h1,h2,h3{letter-spacing:-.025em}
+p,li,label,small{line-height:1.75}
+a{transition:color .22s ease,opacity .22s ease,transform .22s ease}
+a:hover{color:var(--fb-gold-light)}
+header.top,.header,.nav{background:rgba(9,13,23,.88)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--fb-line)!important}
+header.top{position:sticky;top:0;z-index:50}
+.navlinks a,.top a,.links a{color:#e7dfc9}
+.navlinks a:hover,.top a:hover,.links a:hover{color:var(--fb-gold-light)}
+.announcement{background:linear-gradient(90deg,#171b27,#252033,#171b27)!important;color:var(--fb-gold-light)!important;border-bottom:1px solid var(--fb-line);letter-spacing:.13em}
+.hero{border:1px solid rgba(212,175,55,.28)!important;border-radius:20px!important;overflow:hidden;box-shadow:var(--fb-shadow)}
+.hero h1,.hero h1 span,.hero h1 em{font-family:"Cinzel",Georgia,serif!important}
+.hero .eyebrow,.eyebrow{color:var(--fb-gold-light)!important}
+.hero::after{pointer-events:none}
+.category,.product,.panel,article,.trust-item,.order-box,.custom,.card,.faq-item,.review-card{background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018)),var(--fb-surface)!important;border:1px solid var(--fb-line)!important;border-radius:16px!important;box-shadow:0 10px 30px rgba(0,0,0,.16);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.category:hover,.product:hover,.panel:hover,article:hover,.trust-item:hover,.card:hover,.review-card:hover{transform:translateY(-4px);border-color:rgba(240,212,122,.58)!important;box-shadow:0 18px 42px rgba(0,0,0,.3)}
+.product img,.player-img img{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .4s}
+.product:hover img,.player-card:hover .player-img img{transform:scale(1.055);filter:saturate(1.1)}
+.product-info p,.hero-sub,.section-head p,.muted,.custom p{color:var(--fb-muted)!important}
+.price-now,.price-line .price-now,.new-price,.price-row .new-price,.gold,.gold-text{color:var(--fb-gold-light)!important}
+.discount,.discount-tag,.player-badge{background:linear-gradient(135deg,#c9a227,#f0d47a)!important;color:#171004!important}
+.btn,.pill,.btn-primary,.cta,a.btn,.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#c9a227,#f0d47a)!important;color:#171004!important;border:1px solid rgba(255,238,184,.5)!important;border-radius:999px!important;padding:12px 23px!important;font-family:"Poppins",sans-serif;font-weight:700;box-shadow:0 8px 22px rgba(212,175,55,.2);transition:transform .22s ease,box-shadow .22s ease}
+.btn:hover,.pill:hover,.btn-primary:hover,.cta:hover,a.btn:hover,.btn2:hover{transform:translateY(-3px);box-shadow:0 13px 30px rgba(212,175,55,.32);color:#090b10!important}
+.btn-whatsapp,.btn-whatsapp:hover{background:#25d366!important;color:#fff!important;border-color:#25d366!important;box-shadow:0 8px 20px rgba(37,211,102,.22)}
+.btn-facebook,.btn-facebook:hover{background:#1877f2!important;color:#fff!important;border-color:#1877f2!important}
+.ghost,.btn-outline,.btn-outline-dark{background:rgba(255,255,255,.025)!important;color:#f4e8c6!important;border:1px solid rgba(212,175,55,.45)!important;border-radius:999px!important}
+input,textarea,select{font-family:"Poppins",sans-serif}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--fb-gold)!important;box-shadow:0 0 0 3px rgba(212,175,55,.14)}
+footer{border-top:1px solid var(--fb-line)!important;color:var(--fb-muted)!important}
+footer a{color:#e8d9ad}
+.section{padding-block:clamp(48px,7vw,82px)}
+.section-head{margin-bottom:34px}
+.section-head h2 span{background:linear-gradient(120deg,#a97f14,var(--fb-gold-light) 50%,#a97f14);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fbGoldShimmer 5s linear infinite}
+@keyframes fbGoldShimmer{to{background-position:200% center}}
+@keyframes fbPremiumRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fbPremiumGlow{0%,100%{box-shadow:0 18px 48px rgba(0,0,0,.22)}50%{box-shadow:0 20px 54px rgba(212,175,55,.10)}}
+@keyframes fbPremiumSweep{0%,62%{background-position:180% 0}100%{background-position:-100% 0}}
+.hero,.hero-panel{animation:fbPremiumGlow 8s ease-in-out infinite}
+main>.hero,main>.panel,main>article{animation:fbPremiumRise .65s ease both}
+.hero{position:relative}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(240,212,122,.055) 50%,transparent 65%) 0 0/220% 100%;animation:fbPremiumSweep 10s ease-in-out infinite}
+.hero>*{position:relative;z-index:1}
+@media(max-width:800px){.navlinks{gap:12px}.hero{min-height:390px}.section{padding-block:48px}}
+@media(max-width:560px){.hero{border-radius:15px!important}.category,.product,.panel,article{border-radius:13px!important}.btn,.pill,.btn-primary,.cta,a.btn,.btn2{padding:11px 17px!important}.hero h1{letter-spacing:-.035em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head><body><header class="top"><div class="wrap"><strong>FASHION BUDDY</strong><span style="float:right"><a href="/">← Home</a></span></div></header><main class="wrap"><header class="hero"><span class="eyebrow">WEAR YOUR IDENTITY</span><h1>Let's talk about your next order.</h1><p>For product questions, custom orders, sponsorship proposals or business enquiries, contact our team.</p></header><article><h2>WhatsApp</h2><p>Message Fashion Buddy at <strong>01867384712</strong>. Share your product, quantity, size breakdown, design idea and delivery area for a faster response.</p><a class="btn" href="https://wa.me/8801867384712">Start WhatsApp chat</a></article><article><h2>Facebook</h2><p>Follow our page and send a message for product updates and order support.</p><a class="btn" href="https://www.facebook.com/share/1A9A6SuVub/">Visit Fashion Buddy on Facebook</a></article><article><h2>Business enquiries</h2><p>For sponsorships, brand placements, collaborations and affiliate partnerships, send a WhatsApp message with the subject “Business Partnership”.</p></article><p><a class="btn" href="https://wa.me/8801867384712?text=Hello%20Fashion%20Buddy">Chat on WhatsApp</a><a class="btn" href="/">Explore Collection</a></p></main><footer><div class="wrap">© Fashion Buddy · Premium Custom Apparel, Bangladesh<div class="links"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/advertise.html">Advertise</a><a href="/affiliate-disclosure.html">Affiliate Disclosure</a></div></div></footer></body></html>
