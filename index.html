@@ -385,6 +385,61 @@ footer a:hover{color:var(--gold-light)}
 @media(max-width:768px){.hero{min-height:410px;border-radius:16px;background-image:linear-gradient(90deg,rgba(8,8,8,.94),rgba(8,8,8,.67)),url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=640&q=65&fm=webp")}.navlinks{gap:12px;flex-wrap:wrap}.category{padding:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* FB PREMIUM PRESENTATION V2 — homepage visual hierarchy */
+:root{--fb-bg:#080b13;--fb-surface:#111827;--fb-surface-2:#151e2d;--fb-gold:#d4af37;--fb-gold-hi:#f3d98b;--fb-text:#f8f6f0;--fb-muted:#b8bdc7;--fb-line:rgba(212,175,55,.22)}
+html{scroll-padding-top:92px}
+body{background:radial-gradient(ellipse at 50% -18%,rgba(212,175,55,.14),transparent 38%),linear-gradient(180deg,#080b13 0%,#090d17 55%,#080b13 100%);color:var(--fb-text)}
+.announcement{background:linear-gradient(90deg,#8c6b1e,#e6c66e 48%,#8c6b1e);color:#15120b;font-size:11px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
+.nav{padding:14px clamp(12px,2vw,26px);margin-top:0;border:1px solid rgba(212,175,55,.15);border-top:0;border-radius:0 0 20px 20px;background:rgba(8,11,19,.9);box-shadow:0 14px 38px #0005}
+.navlinks a{font-size:12px;letter-spacing:.035em}
+.hero{min-height:clamp(500px,58vw,690px);margin:28px auto 34px;border:1px solid rgba(243,217,139,.32);border-radius:28px;background-position:center;background-size:cover;box-shadow:0 28px 90px rgba(0,0,0,.38),inset 0 0 0 1px rgba(255,255,255,.035)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,8,15,.97) 0%,rgba(5,8,15,.82) 44%,rgba(5,8,15,.15) 100%);z-index:0}
+.hero-content{max-width:720px;padding:clamp(30px,7vw,88px);z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--fb-gold-hi);font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+.eyebrow:before{content:"";width:25px;height:1px;background:currentColor}
+.hero h1{font-family:'Cinzel',Georgia,serif;font-size:clamp(48px,7.2vw,88px);line-height:1.02;letter-spacing:-.035em;margin:22px 0;color:#fff}
+.hero h1 em,.section-head h2 em{color:var(--fb-gold-hi)!important;font-style:normal}
+.hero p{font-size:clamp(15px,1.5vw,18px);line-height:1.85;color:#d2d5dc;max-width:510px}
+.hero-actions{gap:14px;margin-top:32px}
+.pill{background:linear-gradient(135deg,#f5dfa0 0%,#d4af37 52%,#a77a20 100%);color:#17130a;border:1px solid rgba(255,239,190,.45);box-shadow:0 10px 30px rgba(212,175,55,.18);font-size:13px;letter-spacing:.035em}
+.ghost{border:1px solid rgba(243,217,139,.55);background:rgba(9,13,23,.48);backdrop-filter:blur(8px);color:#f5e8c3}
+.category-strip{gap:14px;margin:0 auto 54px}
+.category{position:relative;min-height:142px;padding:22px;background:linear-gradient(145deg,rgba(24,34,51,.96),rgba(13,19,31,.98));border:1px solid var(--fb-line);border-radius:18px;box-shadow:0 14px 34px #0002}
+.category span{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:13px;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.24);font-size:21px}
+.category b{font-size:14px;letter-spacing:.015em}
+.category small{color:var(--fb-gold-hi);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+section{padding:clamp(32px,5vw,64px) 0}
+.section-head{margin-bottom:28px}
+.section-head h2,.custom h2{font-family:'Cinzel',Georgia,serif;font-size:clamp(30px,4vw,48px);line-height:1.16;letter-spacing:-.025em;color:#f8f6f0}
+.section-head p{font-size:14px;line-height:1.7;color:var(--fb-muted)}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.product{position:relative;background:linear-gradient(160deg,#172132,#0e1522);border:1px solid rgba(212,175,55,.17);border-radius:20px;box-shadow:0 16px 42px rgba(0,0,0,.2);transition:transform .35s,border-color .35s,box-shadow .35s}
+.product:hover{transform:translateY(-7px);border-color:rgba(243,217,139,.65);box-shadow:0 24px 55px rgba(0,0,0,.36),0 0 28px rgba(212,175,55,.08)}
+.product img{aspect-ratio:4/4.25;background:#0b101a;object-fit:cover}
+.product-info{padding:20px}
+.product-info h3{font-size:16px;line-height:1.45;color:#fff}
+.product-info p{font-size:13px;line-height:1.75;color:#b8bdc7}
+.price-now,.new-price,.price-line .price-now{color:var(--fb-gold-hi)}
+.discount-tag,.discount{background:rgba(212,175,55,.16);border:1px solid rgba(212,175,55,.28);color:var(--fb-gold-hi)}
+.product-info .pill{margin-top:4px}
+.custom{position:relative;overflow:hidden;padding:clamp(28px,5vw,58px);border:1px solid rgba(243,217,139,.32);border-radius:24px;background:radial-gradient(circle at 85% 20%,rgba(212,175,55,.16),transparent 34%),linear-gradient(130deg,#182438,#0c1320 72%);box-shadow:0 22px 60px #0003}
+.custom:after{content:"FB";position:absolute;right:4%;bottom:-35%;font-family:'Cinzel',serif;font-size:clamp(150px,25vw,320px);font-weight:800;color:rgba(243,217,139,.035);pointer-events:none}
+.custom>div,.custom>a{position:relative;z-index:1}
+.trust{gap:14px}
+.trust-item{background:linear-gradient(145deg,#141e2e,#0e1522);border:1px solid rgba(212,175,55,.18);border-radius:17px;padding:22px;box-shadow:0 12px 30px #0002}
+.trust-item strong{color:var(--fb-gold-hi);font-size:14px}
+.trust-item small{font-size:12px;line-height:1.7;color:#b8bdc7}
+.order-box{background:linear-gradient(145deg,#172235,#0d1421);border:1px solid rgba(212,175,55,.3);border-radius:22px;padding:clamp(22px,4vw,38px);box-shadow:0 22px 55px #0003}
+.order-box h2{font-family:'Cinzel',serif;font-size:clamp(25px,3vw,36px)}
+.order-box input,.order-box textarea,.order-box select{background:#0a101b;border:1px solid rgba(212,175,55,.24);border-radius:12px;padding:15px}
+footer{border-top:1px solid rgba(212,175,55,.2);padding-top:42px;color:#aeb5c2}
+footer a:hover{color:var(--fb-gold-hi)}
+#customer-reviews .product,#customer-reviews .trust-item{background:linear-gradient(145deg,#172235,#0d1421)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{border-radius:0 0 15px 15px}.hero{min-height:520px}}
+@media(max-width:600px){.announcement{font-size:9px;letter-spacing:.1em;padding:10px 8px}.hero{min-height:520px;margin:16px auto 24px;border-radius:19px;background-position:58% center}.hero:before{background:linear-gradient(90deg,rgba(5,8,15,.96),rgba(5,8,15,.72))}.hero-content{padding:30px 24px}.hero h1{font-size:clamp(42px,12vw,60px)}.category-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:28px}.category{min-height:126px;padding:16px}.category:last-child{grid-column:auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.product{border-radius:14px}.product img{aspect-ratio:4/4.8}.product-info{padding:12px}.product-info h3{font-size:13px}.product-info p{font-size:11px;line-height:1.55}.product-info .pill{font-size:10px;padding:10px 7px}.price-now{font-size:16px}.section-head{gap:8px}.trust{gap:9px}.trust-item{padding:14px}.custom{border-radius:18px}.order-box{padding:19px}}
+@media(prefers-reduced-motion:reduce){.product,.category,.pill,.product img{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body><div class="announcement">✦ PREMIUM CUSTOM APPAREL · DELIVERY AVAILABLE ACROSS BANGLADESH ✦</div>
 <header class="wrap nav"><a class="logo" href="#"><img src="logo-full.png" alt="Fashion Buddy logo"></a><nav class="navlinks"><a href="#">Home</a><a href="#collection">Collection</a><a href="#size-chart">Size Chart</a><a href="#order-rules">Order Rules</a><a href="#custom">Custom Design</a><a href="#about">Why Fashion Buddy</a><a href="/advertise.html">Advertise</a></nav><a class="pill" href="https://www.facebook.com/share/1A9A6SuVub/">Order / Contact ↗</a></header>
