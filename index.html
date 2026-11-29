@@ -151,6 +151,164 @@ footer:before{content:"";position:absolute;top:-1px;left:0;width:90px;height:1px
 @media (min-width: 769px){#order-rules,#faq,#about,#facebook-video-showcase,#customer-reviews{content-visibility:auto;contain-intrinsic-size:auto 700px}}
 
 @media (max-width: 768px) { .hero { background-image: linear-gradient(90deg, rgba(5,5,5,.96) 0%, rgba(8,8,6,.91) 39%, rgba(9,9,9,.22) 100%), url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=640&q=65&fm=webp") !important; } }
+
+/* FASHION BUDDY — PREMIUM TRUST-FIRST STOREFRONT THEME */
+:root{
+ --bg:#090909;--panel:#11110f;--text:#f5f0e7;--muted:#b7afa0;
+ --gold:#d8b46a;--gold-light:#f2d99b;--line:#393124;
+ --lime:var(--gold);
+}
+html{scroll-behavior:smooth;scroll-padding-top:28px}
+body{
+ background:#090909;
+ background-image:radial-gradient(ellipse at 50% -18%,#8b6a2b20,transparent 48%);
+ color:#f5f0e7;letter-spacing:.005em;
+}
+.announcement{
+ background:#d8b46a;color:#17130b;font-weight:800;
+ letter-spacing:.13em;padding:11px 14px;font-size:11px;
+}
+.nav{
+ min-height:82px;padding:15px 0;border-bottom:1px solid #d8b46a35;
+ box-shadow:none;gap:22px;
+}
+.logo img{width:158px;max-height:54px;object-fit:contain}
+.navlinks{gap:clamp(12px,1.8vw,25px);font-size:12px;font-weight:700;letter-spacing:.035em}
+.navlinks a{color:#e8e0d2}
+.navlinks a:after{background:var(--gold)}
+.pill{
+ background:linear-gradient(135deg,#f1d99e,#c49a4b);color:#17130b;
+ border:1px solid #f7e4b4;border-radius:7px;padding:14px 22px;
+ font-size:12px;letter-spacing:.055em;text-transform:uppercase;
+ box-shadow:0 7px 22px #0005;transition:transform .2s,filter .2s,box-shadow .2s;
+}
+.pill:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 10px 26px #0008}
+.hero{
+ min-height:560px;margin:30px auto 26px;border:1px solid #a9874b;
+ border-radius:4px;box-shadow:0 24px 70px #0009;
+ background-position:center;background-size:cover;
+}
+.hero:after{display:none}
+.hero-content{max-width:680px;padding:clamp(34px,6vw,76px)}
+.eyebrow{color:var(--gold-light);font-size:10px;letter-spacing:.24em;font-weight:800}
+.hero h1{
+ font-size:clamp(56px,8.3vw,100px);line-height:.91;
+ letter-spacing:-.065em;margin:24px 0 20px;
+ text-shadow:0 6px 35px #000d;
+}
+.hero h1 em{color:#e7c783}
+.hero p{max-width:480px;color:#e5dfd4;font-size:16px;line-height:1.85}
+.hero-actions{gap:13px}
+.hero-actions .pill{min-height:48px}
+.ghost{
+ display:inline-flex;align-items:center;justify-content:center;
+ border:1px solid #d8b46a80;border-radius:7px;padding:13px 20px;
+ color:#f2e8d6;font-size:12px;font-weight:800;letter-spacing:.04em;
+ transition:background .2s,border-color .2s;
+}
+.ghost:hover{background:#d8b46a18;border-color:var(--gold)}
+.category-strip{gap:12px;margin:26px 0 54px}
+.category{
+ min-height:145px;background:linear-gradient(145deg,#171612,#10100e);
+ border:1px solid #3c3325;border-radius:4px;padding:22px;
+}
+.category span{font-size:27px;filter:grayscale(.15)}
+.category b{font-size:14px;letter-spacing:.01em}
+.category small{color:var(--gold-light);font-weight:700;letter-spacing:.04em}
+.category:hover{border-color:#c9a45e;background:#1b1811;box-shadow:0 12px 32px #0007}
+section{padding:34px 0}
+.section-head{margin-bottom:26px}
+.section-head h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.045em}
+.section-head p{color:#b7afa0;font-size:14px;line-height:1.7}
+.grid{gap:18px}
+.product{
+ background:#11110f;border:1px solid #393124;border-radius:4px;
+ box-shadow:0 10px 30px #0004;overflow:hidden;
+}
+.product:hover{border-color:#b89554;box-shadow:0 18px 40px #0008}
+.product img{aspect-ratio:4/4.6;background:#1a1915}
+.product-info{padding:18px}
+.product-info h3{font-size:16px;line-height:1.45;color:#f4eddf}
+.product-info p{color:#b7afa0;line-height:1.65}
+.price-now,.new-price{color:#e8c77f}
+.discount-tag,.discount{background:#d8b46a;color:#17130b}
+.product-info .pill{width:100%;border-radius:5px}
+.custom{
+ border:1px solid #8f713e;border-radius:4px;
+ background:linear-gradient(115deg,#201b10,#11110f 68%);
+ padding:clamp(25px,4vw,46px);margin:48px 0;
+ box-shadow:0 18px 50px #0007;
+}
+.custom h2{font-size:clamp(32px,4.2vw,48px);line-height:1.08}
+.custom p{color:#c2b9a8;line-height:1.8}
+.trust{gap:14px}
+.trust-item{
+ background:linear-gradient(145deg,#171612,#10100e);
+ border:1px solid #393124;border-radius:4px;padding:22px;
+}
+.trust-item strong{color:#e7c783;font-size:14px;letter-spacing:.015em}
+.trust-item small{display:block;color:#bdb4a5;line-height:1.75;font-size:12px}
+.order-box{
+ border:1px solid #8f713e;border-radius:4px;
+ background:linear-gradient(145deg,#19170f,#10100e);padding:clamp(20px,3vw,34px);
+}
+.order-box input,.order-box textarea,.order-box select{
+ border:1px solid #55452a;border-radius:5px;background:#090908;
+ color:#f5f0e7;min-height:46px;
+}
+.order-box input:focus,.order-box textarea:focus,.order-box select:focus{
+ outline:2px solid #d8b46a55;border-color:#d8b46a;
+}
+footer{
+ margin-top:45px;border-top:1px solid #d8b46a55;
+ padding-top:36px!important;padding-bottom:48px!important;
+ color:#b7afa0;line-height:1.9;
+}
+footer img{width:150px}
+footer a{color:#e8d8b5}
+footer a:hover{color:#fff}
+.fb-wa-float{border-radius:6px;font-size:13px;box-shadow:0 8px 28px #0009}
+.reveal{transform:translateY(14px)}
+
+/* Accessible, calm motion and responsive premium layout */
+@media(max-width:900px){
+ .nav{flex-wrap:wrap;min-height:unset}
+ .navlinks{order:3;width:100%;overflow-x:auto;white-space:nowrap;padding:5px 0 8px}
+ .navlinks a{flex:0 0 auto}
+ .hero{min-height:500px}
+}
+@media(max-width:600px){
+ .announcement{font-size:9px;padding:10px 8px;letter-spacing:.08em}
+ .nav{padding:12px 0;gap:10px}
+ .logo img{width:126px}
+ .nav>.pill{padding:11px 13px;font-size:10px}
+ .navlinks{gap:18px;font-size:11px}
+ .hero{min-height:450px;margin:18px auto 22px;border-radius:3px;background-position:60% center}
+ .hero-content{padding:30px 22px}
+ .hero h1{font-size:clamp(49px,13vw,68px);margin:18px 0}
+ .hero p{font-size:13px;line-height:1.75}
+ .hero-actions{align-items:stretch}
+ .hero-actions .pill,.hero-actions .ghost{padding:12px 13px;font-size:10px}
+ .category-strip{gap:8px;margin:20px 0 34px}
+ .category{min-height:118px;padding:14px}
+ .category b{font-size:12px}
+ section{padding:25px 0}
+ .section-head h2{font-size:32px}
+ .grid{gap:10px}
+ .product-info{padding:12px}
+ .product-info h3{font-size:13px}
+ .product-info p{font-size:11px}
+ .product-info .pill{font-size:10px;padding:10px 6px}
+ .custom{padding:22px;margin:30px 0}
+ .trust{gap:8px}
+ .trust-item{padding:14px}
+ .trust-item small{font-size:11px}
+ footer{gap:20px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero,.hero-content,.reveal{animation:none!important;opacity:1;transform:none;transition:none!important}
+}
+
 </style></head>
 <body><div class="announcement">✦ PREMIUM CUSTOM APPAREL · DELIVERY AVAILABLE ACROSS BANGLADESH ✦</div>
 <header class="wrap nav"><a class="logo" href="#"><img src="logo-full.png" alt="Fashion Buddy logo"></a><nav class="navlinks"><a href="#">Home</a><a href="#collection">Collection</a><a href="#size-chart">Size Chart</a><a href="#order-rules">Order Rules</a><a href="#custom">Custom Design</a><a href="#about">Why Fashion Buddy</a><a href="/advertise.html">Advertise</a></nav><a class="pill" href="https://www.facebook.com/share/1A9A6SuVub/">Order / Contact ↗</a></header>
