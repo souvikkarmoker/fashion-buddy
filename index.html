@@ -80,6 +80,47 @@ footer a:hover{color:var(--gold)}
 @media(max-width:800px){.hero{min-height:470px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.category-strip{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:520px){.announcement{font-size:9px;letter-spacing:.1em}.nav{padding:10px 0}.hero{min-height:440px;margin:16px auto 24px;background-position:58% center}.hero:before{right:12px;top:15px;font-size:8px}.hero-content{padding:36px 22px}.hero h1{font-size:clamp(51px,14vw,70px)}.hero p{font-size:14px}.category-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.category{min-height:126px;padding:15px}.category:last-child{grid-column:span 2}.grid{gap:10px}.product-info{padding:12px}.product-info h3{font-size:14px;line-height:1.35}.product-info p{font-size:12px}.price-now,.new-price{font-size:17px}.product-info .pill{font-size:12px;padding:10px 8px}.custom{margin:32px 0}.custom .pill{white-space:normal}.trust{gap:8px}.trust-item{padding:14px}.trust-item strong{font-size:13px}.trust-item small{font-size:11px}.order-box{padding:18px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* PREMIUM MOTION + POLISH — lightweight, mobile-friendly */
+:root{--gold:#e9bd55;--gold-light:#ffe8a1;--line:#3b301c}
+body{background-color:#070707;background-image:radial-gradient(ellipse at 12% 8%,#b88a2818,transparent 32%),radial-gradient(ellipse at 88% 42%,#8b68100d,transparent 35%)}
+.nav{box-shadow:0 8px 28px #0005}
+.navlinks a{position:relative;padding:8px 0}
+.navlinks a:after{content:"";position:absolute;left:0;bottom:1px;width:100%;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .3s ease}
+.navlinks a:hover:after{transform:scaleX(1);transform-origin:left}
+.hero{isolation:isolate;background-size:cover;animation:heroDrift 22s ease-in-out infinite alternate;border-color:#a47d32;box-shadow:0 22px 70px #0009,0 0 36px #d6a83b0b}
+.hero:after{z-index:0;opacity:.55}
+.hero-content{animation:heroEnter .9s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{ text-shadow:0 8px 35px #000b}
+.eyebrow{display:inline-block;text-shadow:0 0 18px #f3c74435}
+.product{position:relative;isolation:isolate;transition:transform .45s cubic-bezier(.2,.75,.2,1),border-color .35s,box-shadow .4s}
+.product:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border:1px solid transparent;transition:border-color .35s}
+.product:hover:before{border-color:#eac45b80}
+.product img{transform:scale(1.001);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
+.product:hover img{transform:scale(1.075);filter:brightness(1.07) saturate(1.12)}
+.product-info{position:relative;z-index:3}
+.product-info .pill{position:relative;overflow:hidden}
+.product-info .pill:after,.hero-actions .pill:after{content:"";position:absolute;inset:-40% auto -40% -45%;width:30%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,#fff9,transparent);transition:left .65s ease}
+.product-info .pill:hover:after,.hero-actions .pill:hover:after{left:130%}
+.category{transition:transform .35s ease,border-color .35s ease,background .35s ease,box-shadow .35s ease}
+.category:hover{background:linear-gradient(145deg,#211b0e,#10100d);box-shadow:0 14px 34px #d7a82a12}
+.custom{box-shadow:0 18px 55px #0007}
+.trust-item{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.trust-item:hover{transform:translateY(-5px);border-color:#b48b38;box-shadow:0 12px 30px #0006}
+.order-box{box-shadow:0 20px 55px #0006}
+.order-box button{transition:filter .25s,transform .25s}
+.order-box button:hover{filter:brightness(1.08);transform:translateY(-2px)}
+footer{position:relative}
+footer:before{content:"";position:absolute;top:-1px;left:0;width:90px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.reveal{opacity:0;transform:translateY(26px) scale(.99);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0) scale(1)}
+.product.reveal{transition-delay:var(--stagger,0ms)}
+@keyframes heroEnter{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroDrift{0%{background-position:48% 50%}100%{background-position:54% 46%}}
+@media(max-width:800px){.hero{animation:none}.product:hover{transform:translateY(-2px)}}
+@media(max-width:520px){.reveal{transform:translateY(16px)}.hero-content{animation-duration:.65s}.product:hover img{transform:none}.category:hover,.trust-item:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.hero,.hero-content{animation:none!important}.reveal{opacity:1;transform:none;transition:none}.product,.product img,.category,.trust-item,.pill{transition:none!important}}
+
 </style></head>
 <body><div class="announcement">✦ PREMIUM CUSTOM APPAREL · DELIVERY AVAILABLE ACROSS BANGLADESH ✦</div>
 <header class="wrap nav"><a class="logo" href="#"><img src="logo-full.png" alt="Fashion Buddy logo"></a><nav class="navlinks"><a href="#">Home</a><a href="#collection">Collection</a><a href="#size-chart">Size Chart</a><a href="#order-rules">Order Rules</a><a href="#custom">Custom Design</a><a href="#about">Why Fashion Buddy</a></nav><a class="pill" href="https://www.facebook.com/share/1A9A6SuVub/">Order / Contact ↗</a></header>
