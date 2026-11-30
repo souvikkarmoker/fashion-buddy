@@ -1,10 +1,19 @@
 # Canonicalize extensionless page paths to their .html versions
 /about /about.html 301
+/about/ /about.html 301
 /contact /contact.html 301
+/contact/ /contact.html 301
 /reviews /reviews.html 301
+/reviews/ /reviews.html 301
 /photographer-apparel /photographer-apparel.html 301
+/photographer-apparel/ /photographer-apparel.html 301
 /privacy-policy /privacy-policy.html 301
+/privacy-policy/ /privacy-policy.html 301
 /terms /terms.html 301
+/terms/ /terms.html 301
 /advertise /advertise.html 301
+/advertise/ /advertise.html 301
 /affiliate-disclosure /affiliate-disclosure.html 301
+/affiliate-disclosure/ /affiliate-disclosure.html 301
 /custom-design /custom-design.html 301
+/custom-design/ /custom-design.html 301
