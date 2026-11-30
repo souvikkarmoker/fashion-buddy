@@ -829,4 +829,87 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
  close.addEventListener('click',closeImage);lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeImage()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lightbox.classList.contains('open'))closeImage()});
 })();
 </script>
+
+<!-- Fashion Buddy bilingual welcome voice: best-effort autoplay with browser-safe tap fallback -->
+<style>
+#fb-welcome-voice{position:fixed;top:76px;right:14px;z-index:10002;display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #9b7934;border-radius:12px;background:rgba(15,14,10,.96);color:#fff3cf;box-shadow:0 8px 24px #0008;font:600 12px/1.3 system-ui,sans-serif;backdrop-filter:blur(10px)}
+#fb-welcome-voice label{color:#e9bd55}
+#fb-welcome-voice select,#fb-welcome-voice button{min-height:34px;border:1px solid #79612e;border-radius:8px;background:#211b0e;color:#fff2ce;padding:6px 9px;font:inherit}
+#fb-welcome-voice button{background:linear-gradient(135deg,#ffe69a,#e8b82e);color:#171107;font-weight:800;cursor:pointer}
+#fb-welcome-voice button:focus-visible,#fb-welcome-voice select:focus-visible{outline:2px solid #ffe69a;outline-offset:2px}
+@media(max-width:520px){#fb-welcome-voice{top:68px;right:8px;gap:5px;padding:6px 7px;font-size:11px}#fb-welcome-voice select,#fb-welcome-voice button{min-height:32px;padding:5px 7px}}
+@media(prefers-reduced-motion:reduce){#fb-welcome-voice{backdrop-filter:none}}
+</style>
+<div id="fb-welcome-voice" aria-label="Fashion Buddy welcome voice controls">
+  <label for="fb-welcome-language">Voice</label>
+  <select id="fb-welcome-language" aria-label="Welcome voice language">
+    <option value="bn-BD">বাংলা</option>
+    <option value="en-US">English</option>
+  </select>
+  <button id="fb-welcome-play" type="button">▶ শুনুন</button>
+</div>
+<script>
+(()=> {
+  const select=document.getElementById('fb-welcome-language');
+  const playButton=document.getElementById('fb-welcome-play');
+  if(!select||!playButton||!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){
+    if(playButton){playButton.textContent='Voice unavailable';playButton.disabled=true}
+    return;
+  }
+  const storageKey='fb-welcome-voice-v1';
+  const messages={
+    'bn-BD':'Fashion Buddy Website-এ আপনাকে স্বাগতম। আপনার পছন্দের কাস্টম অ্যাপারেল খুঁজে নিন আমাদের সঙ্গে।',
+    'en-US':'Welcome to the Fashion Buddy website. Discover your favourite custom apparel with us.'
+  };
+  let voices=[];
+  const refreshVoices=()=>{voices=window.speechSynthesis.getVoices()||[]};
+  refreshVoices();
+  if(typeof window.speechSynthesis.addEventListener==='function')window.speechSynthesis.addEventListener('voiceschanged',refreshVoices);
+  else window.speechSynthesis.onvoiceschanged=refreshVoices;
+  try{const saved=localStorage.getItem(storageKey);if(saved&&messages[saved])select.value=saved}catch(e){}
+  function chooseVoice(lang){
+    const matches=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith(lang.slice(0,2).toLowerCase()));
+    return matches.find(v=>/female|woman|zira|samantha|susan|karen|moira|tessa|aria|jenny|sonia|heera|priya/i.test(v.name))||matches[0]||null;
+  }
+  function speak(markAsWelcomed){
+    const lang=select.value;
+    try{localStorage.setItem(storageKey,lang)}catch(e){}
+    window.speechSynthesis.cancel();
+    const utterance=new SpeechSynthesisUtterance(messages[lang]);
+    utterance.lang=lang;utterance.rate=0.94;utterance.pitch=1.08;utterance.volume=1;
+    const voice=chooseVoice(lang);if(voice)utterance.voice=voice;
+    utterance.onstart=()=>{playButton.textContent='■ বন্ধ করুন';playButton.setAttribute('aria-label','Stop welcome voice')};
+    utterance.onend=()=>{playButton.textContent='▶ আবার শুনুন';playButton.setAttribute('aria-label','Play welcome voice again');if(markAsWelcomed){try{sessionStorage.setItem('fb-welcome-spoken','1')}catch(e){}}};
+    utterance.onerror=()=>{playButton.textContent='▶ শুনুন';playButton.setAttribute('aria-label','Tap to hear welcome voice')};
+    window.speechSynthesis.speak(utterance);
+    window.setTimeout(()=>{if(window.speechSynthesis.speaking){playButton.textContent='■ বন্ধ করুন'}},250);
+  }
+  playButton.addEventListener('click',()=>{
+    if(window.speechSynthesis.speaking||window.speechSynthesis.pending){window.speechSynthesis.cancel();playButton.textContent='▶ আবার শুনুন'}
+    else speak(false);
+  });
+  select.addEventListener('change',()=>{try{localStorage.setItem(storageKey,select.value)}catch(e){};if(window.speechSynthesis.speaking)speak(false)});
+  // Try once on entry. Browsers may block audible autoplay until a user gesture.
+  let attempted=false;
+  function attemptAutoplay(){
+    if(attempted)return;attempted=true;
+    try{if(sessionStorage.getItem('fb-welcome-spoken')==='1')return}catch(e){}
+    speak(true);
+  }
+  if(document.readyState==='complete'||document.readyState==='interactive')window.setTimeout(attemptAutoplay,700);
+  else document.addEventListener('DOMContentLoaded',()=>window.setTimeout(attemptAutoplay,700),{once:true});
+  // If autoplay is blocked, the first genuine tap/key interaction retries the greeting.
+  let gestureRetry=false;
+  function retryAfterGesture(){
+    if(gestureRetry)return;gestureRetry=true;
+    try{if(sessionStorage.getItem('fb-welcome-spoken')==='1')return}catch(e){}
+    if(!window.speechSynthesis.speaking) speak(true);
+    window.removeEventListener('pointerdown',retryAfterGesture,true);
+    window.removeEventListener('keydown',retryAfterGesture,true);
+  }
+  window.addEventListener('pointerdown',retryAfterGesture,true);
+  window.addEventListener('keydown',retryAfterGesture,true);
+})();
+</script>
+
 </body></html>
