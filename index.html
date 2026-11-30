@@ -830,84 +830,32 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 })();
 </script>
 
-<!-- Fashion Buddy sequential bilingual welcome voice -->
+<!-- Fashion Buddy English-only premium welcome voice -->
 <style>
 #fb-welcome-voice{position:fixed;top:76px;right:14px;z-index:10002;display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid #9b7934;border-radius:12px;background:rgba(15,14,10,.96);color:#fff3cf;box-shadow:0 8px 24px #0008;font:600 12px/1.3 system-ui,sans-serif;backdrop-filter:blur(10px)}
 #fb-welcome-voice button{min-height:36px;border:1px solid #79612e;border-radius:8px;background:linear-gradient(135deg,#ffe69a,#e8b82e);color:#171107;padding:7px 12px;font:inherit;font-weight:800;cursor:pointer}
 #fb-welcome-voice button:focus-visible{outline:2px solid #ffe69a;outline-offset:2px}
 @media(max-width:520px){#fb-welcome-voice{top:68px;right:8px;padding:7px 8px;font-size:11px}#fb-welcome-voice button{min-height:33px;padding:6px 9px}}
 </style>
-<div id="fb-welcome-voice" aria-label="Fashion Buddy bilingual welcome voice">
-  <span aria-hidden="true">🇬🇧 🇧🇩</span>
-  <button id="fb-welcome-play" type="button" aria-label="Play welcome message in English and Bengali">▶ Welcome শুনুন</button>
+<div id="fb-welcome-voice" aria-label="Fashion Buddy welcome voice">
+  <span aria-hidden="true">🔊</span>
+  <button id="fb-welcome-play" type="button" aria-label="Play English welcome message">▶ Listen to Welcome</button>
 </div>
 <script>
-(()=> {
-  const button=document.getElementById('fb-welcome-play');
-  if(!button)return;
-  if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){
-    button.textContent='Voice unavailable';button.disabled=true;return;
-  }
-  const messages=[
-    {lang:'en-US',text:'Hello, and a warm welcome to Fashion Buddy! We're delighted to have you here. Discover your favourite custom apparel, designed to match your style and express your identity. Let's find something special just for you!',gender:'male'},
-    {lang:'bn-BD',text:'Fashion Buddy Website-এ আপনাকে স্বাগতম! আমাদের সঙ্গে আপনার পছন্দের কাস্টম অ্যাপারেল খুঁজে নিন।',gender:'female'}
-  ];
-  let availableVoices=window.speechSynthesis.getVoices()||[];
-  const refreshVoices=()=>{availableVoices=window.speechSynthesis.getVoices()||[]};
-  if(typeof window.speechSynthesis.addEventListener==='function')window.speechSynthesis.addEventListener('voiceschanged',refreshVoices);
-  else window.speechSynthesis.onvoiceschanged=refreshVoices;
-  function chooseVoice(item){
-    const languageVoices=availableVoices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith(item.lang.slice(0,2).toLowerCase()));
-    const genderPattern=item.gender==='male'?/male|man|david|mark|daniel|alex|fred|tom|james|george|aaron|guy|ryan|matthew|rishi/i:/female|woman|zira|samantha|susan|karen|moira|tessa|aria|jenny|sonia|heera|priya/i;
-    return languageVoices.find(v=>v.gender&&v.gender.toLowerCase()===item.gender)
-      ||languageVoices.find(v=>genderPattern.test(v.name))
-      ||languageVoices[0]||null;
-  }
-  function playSequence(){
-    window.speechSynthesis.cancel();
-    let index=0;
-    button.textContent='■ বন্ধ করুন';
-    button.setAttribute('aria-label','Stop welcome message');
-    function speakNext(){
-      if(index>=messages.length){
-        button.textContent='↻ আবার শুনুন';
-        button.setAttribute('aria-label','Replay bilingual welcome message');
-        try{sessionStorage.setItem('fb-welcome-spoken','1')}catch(e){}
-        return;
-      }
-      const item=messages[index++];
-      const utterance=new SpeechSynthesisUtterance(item.text);
-      utterance.lang=item.lang;utterance.rate=item.gender==='female'?1.02:.94;utterance.pitch=item.gender==='female'?1.18:.96;utterance.volume=1;
-      const voice=chooseVoice(item);if(voice)utterance.voice=voice;
-      utterance.onend=()=>window.setTimeout(speakNext,350);
-      utterance.onerror=()=>{if(index<messages.length)speakNext();else{button.textContent='↻ আবার শুনুন'}};
-      window.speechSynthesis.speak(utterance);
-    }
-    speakNext();
-  }
-  button.addEventListener('click',()=>{
-    if(window.speechSynthesis.speaking||window.speechSynthesis.pending){
-      window.speechSynthesis.cancel();button.textContent='▶ Welcome শুনুন';
-    }else playSequence();
-  });
-  let autoplayAttempted=false;
-  function attemptAutoplay(){
-    if(autoplayAttempted)return;autoplayAttempted=true;
-    try{if(sessionStorage.getItem('fb-welcome-spoken')==='1')return}catch(e){}
-    playSequence();
-  }
-  if(document.readyState==='complete'||document.readyState==='interactive')window.setTimeout(attemptAutoplay,900);
-  else document.addEventListener('DOMContentLoaded',()=>window.setTimeout(attemptAutoplay,900),{once:true});
-  let gestureRetry=false;
-  function retryAfterGesture(){
-    if(gestureRetry)return;gestureRetry=true;
-    try{if(sessionStorage.getItem('fb-welcome-spoken')==='1')return}catch(e){}
-    if(!window.speechSynthesis.speaking&&!window.speechSynthesis.pending)playSequence();
-    window.removeEventListener('pointerdown',retryAfterGesture,true);
-    window.removeEventListener('keydown',retryAfterGesture,true);
-  }
-  window.addEventListener('pointerdown',retryAfterGesture,true);
-  window.addEventListener('keydown',retryAfterGesture,true);
+(()=>{
+  const button=document.getElementById('fb-welcome-play');if(!button)return;
+  if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){button.textContent='Voice unavailable';button.disabled=true;return;}
+  const message="Hello, and a warm welcome to Fashion Buddy! We're delighted to have you here. Discover your favourite custom apparel, designed to match your style and express your identity. Let's find something special just for you!";
+  let voices=window.speechSynthesis.getVoices()||[];
+  const refresh=()=>{voices=window.speechSynthesis.getVoices()||[]};
+  if(typeof window.speechSynthesis.addEventListener==='function')window.speechSynthesis.addEventListener('voiceschanged',refresh);else window.speechSynthesis.onvoiceschanged=refresh;
+  function chooseVoice(){const en=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith('en'));return en.find(v=>/male|man|david|mark|daniel|alex|fred|tom|james|george|aaron|guy|ryan|matthew|rishi/i.test(v.name))||en[0]||null}
+  function play(){window.speechSynthesis.cancel();button.textContent='■ Stop';button.setAttribute('aria-label','Stop welcome message');const u=new SpeechSynthesisUtterance(message);u.lang='en-US';u.rate=.94;u.pitch=.96;u.volume=1;const v=chooseVoice();if(v)u.voice=v;u.onend=()=>{button.textContent='↻ Replay Welcome';button.setAttribute('aria-label','Replay welcome message')};u.onerror=()=>{button.textContent='↻ Replay Welcome'};window.speechSynthesis.speak(u)}
+  button.addEventListener('click',()=>{if(window.speechSynthesis.speaking||window.speechSynthesis.pending){window.speechSynthesis.cancel();button.textContent='▶ Listen to Welcome'}else play()});
+  let attempted=false;function autoplay(){if(attempted)return;attempted=true;try{if(sessionStorage.getItem('fb-welcome-spoken')==='1')return}catch(e){}play()}
+  if(document.readyState==='complete'||document.readyState==='interactive')window.setTimeout(autoplay,900);else document.addEventListener('DOMContentLoaded',()=>window.setTimeout(autoplay,900),{once:true});
+  let retried=false;function gesture(){if(retried)return;retried=true;try{if(sessionStorage.getItem('fb-welcome-spoken')==='1')return}catch(e){}if(!window.speechSynthesis.speaking&&!window.speechSynthesis.pending)play();window.removeEventListener('pointerdown',gesture,true);window.removeEventListener('keydown',gesture,true)}
+  window.addEventListener('pointerdown',gesture,true);window.addEventListener('keydown',gesture,true);
 })();
 </script>
 
