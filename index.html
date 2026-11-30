@@ -679,4 +679,10 @@ btn.addEventListener('click',()=>playing?stop():start())})();
 </div></div>
 <button id="fb-wa-open" aria-expanded="false">☏ WhatsApp Help</button></div>
 <script>(()=>{const b=document.getElementById('fb-wa-open'),p=document.getElementById('fb-wa-panel');if(!b||!p)return;b.addEventListener('click',()=>{const open=p.classList.toggle('open');b.setAttribute('aria-expanded',String(open));b.textContent=open?'✕ Close Help':'☏ WhatsApp Help'});})();</script>
+<!-- Fix overlapping fixed music and WhatsApp controls -->
+<style>
+#fb-music-toggle{bottom:220px!important;right:14px!important;z-index:10001}
+@media(min-width:768px){#fb-music-toggle{bottom:24px!important;right:16px!important}}
+@media(max-width:767px){#fb-music-toggle{bottom:218px!important;right:12px!important}}
+</style>
 </body></html>
