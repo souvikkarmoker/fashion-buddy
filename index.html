@@ -655,4 +655,28 @@ function start(){makePad();playing=true;interval=window.setInterval(shift,6500);
 function stop(){if(interval)window.clearInterval(interval);interval=null;if(ctx&&master)master.gain.setTargetAtTime(0,ctx.currentTime,.15);voices.forEach(v=>{try{v.osc.stop(ctx.currentTime+1.5)}catch(e){}});voices=[];master=null;playing=false;btn.textContent='♫ Music Off';btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','Turn ambient music on')}
 btn.addEventListener('click',()=>playing?stop():start())})();
 </script>
+
+<!-- WhatsApp conversion helper: instant FAQ choices and pre-filled messages -->
+<style>
+#fb-wa-helper{position:fixed;right:16px;bottom:155px;z-index:10000;font-family:inherit}
+#fb-wa-open{border:0;border-radius:999px;padding:13px 17px;background:#25d366;color:#062d18;font-weight:800;box-shadow:0 10px 28px #0005;cursor:pointer}
+#fb-wa-panel{display:none;width:min(330px,calc(100vw - 32px));margin-bottom:10px;border:1px solid #26764b;border-radius:18px;background:#101b16;color:#f4fff7;box-shadow:0 18px 40px #0008;overflow:hidden}
+#fb-wa-panel.open{display:block}
+#fb-wa-panel header{padding:15px;background:#133d29;font-weight:800}
+#fb-wa-panel p{font-size:13px;color:#c6d9cd;padding:0 14px;line-height:1.5}
+#fb-wa-panel .wa-options{display:grid;gap:8px;padding:12px}
+#fb-wa-panel .wa-options a{padding:12px;border:1px solid #2b6847;border-radius:12px;background:#17271e;color:#eafff0;text-decoration:none;font-size:14px}
+#fb-wa-panel .wa-options a:hover{background:#214833}
+@media(max-width:767px){#fb-wa-helper{bottom:150px;right:12px}#fb-wa-open{padding:11px 14px}}
+</style>
+<div id="fb-wa-helper">
+<div id="fb-wa-panel" role="dialog" aria-label="WhatsApp quick enquiry"><header>Fashion Buddy · Quick Help</header><p>Choose what you need. We'll open WhatsApp with a ready-to-send message.</p><div class="wa-options">
+<a href="https://wa.me/8801867384712?text=Hello%20Fashion%20Buddy%2C%20I%20want%20to%20know%20about%20jersey%20prices%20and%20availability." target="_blank" rel="noopener">⚽ Jersey price & availability</a>
+<a href="https://wa.me/8801867384712?text=Hello%20Fashion%20Buddy%2C%20I%20want%20to%20place%20a%20custom%20team%20order." target="_blank" rel="noopener">👕 Custom / team order</a>
+<a href="https://wa.me/8801867384712?text=Hello%20Fashion%20Buddy%2C%20please%20help%20me%20choose%20a%20size." target="_blank" rel="noopener">📏 Size help</a>
+<a href="https://wa.me/8801867384712?text=Hello%20Fashion%20Buddy%2C%20I%20want%20to%20know%20delivery%20and%20payment%20details." target="_blank" rel="noopener">🚚 Delivery & payment</a>
+<a href="https://wa.me/8801867384712?text=Hello%20Fashion%20Buddy%2C%20I%20want%20to%20customise%20apparel%20for%20my%20studio%20or%20team." target="_blank" rel="noopener">🎨 Custom design / studio apparel</a>
+</div></div>
+<button id="fb-wa-open" aria-expanded="false">☏ WhatsApp Help</button></div>
+<script>(()=>{const b=document.getElementById('fb-wa-open'),p=document.getElementById('fb-wa-panel');if(!b||!p)return;b.addEventListener('click',()=>{const open=p.classList.toggle('open');b.setAttribute('aria-expanded',String(open));b.textContent=open?'✕ Close Help':'☏ WhatsApp Help'});})();</script>
 </body></html>
