@@ -751,4 +751,11 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 <script>
 (()=>{if(!('IntersectionObserver' in window))return;const nodes=document.querySelectorAll('.hero-content,.category,.product,.custom,.order-box,.trust-item,.section-head,footer');nodes.forEach(el=>{if(el.closest('.hero'))return;el.classList.add('reveal')});const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});nodes.forEach(el=>{if(!el.closest('.hero'))observer.observe(el)});})();
 </script>
+
+<!-- Final mobile layout and control collision fix -->
+<style>
+.fb-mobile-dock{background:rgba(10,10,9,.97)!important;border-color:#8e6c274d!important}.fb-mobile-dock .dock-order{background:linear-gradient(135deg,#ffe69a,#e8b82e)!important;color:#100d05!important}.fb-mobile-dock .dock-chat{border-color:#e9bd55!important;color:#ffe8a1!important}
+@media(max-width:767px){#fb-whatsapp-contact{display:none!important}#fb-wa-helper{bottom:82px!important;right:12px!important}#fb-music-toggle{bottom:145px!important;right:12px!important}#fb-wa-panel{max-height:65vh;overflow:auto}}
+@media(min-width:768px){#fb-whatsapp-contact{bottom:24px!important}#fb-wa-helper{bottom:82px!important;right:16px!important}#fb-music-toggle{bottom:145px!important;right:16px!important}}
+</style>
 </body></html>
