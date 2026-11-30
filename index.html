@@ -570,7 +570,12 @@ footer{border-top:1px solid #26708d!important;color:#a8bfd2!important}
 <header class="wrap nav"><a class="logo" href="#"><img src="logo.png" width="300" height="88" alt="Fashion Buddy logo" decoding="async"></a><nav class="navlinks"><a href="#">Home</a><a href="#collection">Collection</a><a href="#size-chart">Size Chart</a><a href="#order-rules">Order Rules</a><a href="#custom">Custom Design</a><a href="#about">Why Fashion Buddy</a><a href="/advertise.html">Advertise</a></nav><a class="pill" href="https://www.facebook.com/share/1A9A6SuVub/">Order / Contact ↗</a></header>
 <main class="wrap"><section class="hero fade"><div class="hero-content"><span class="eyebrow">YOUR STYLE. YOUR IDENTITY.</span><h1>WEAR YOUR<br><em>IDENTITY.</em></h1><p>Premium jerseys, custom tees and everyday streetwear made for teams, creators and people with their own style.</p><div class="hero-actions"><a class="pill" href="#collection">Explore Collection ↗</a><a class="ghost" href="#custom">Create Custom Wear</a></div></div></section>
 <div class="category-strip"><a class="category" href="#collection"><span>⚽</span><b>Sports Jerseys</b><small>Explore →</small></a><a class="category" href="#collection"><span>👕</span><b>Custom T-Shirts</b><small>Explore →</small></a><a class="category" href="#collection"><span>🧥</span><b>Hoodies</b><small>Explore →</small></a><a class="category" href="#collection"><span>🧢</span><b>Caps & Accessories</b><small>Explore →</small></a><a class="category" href="#custom"><span>✦</span><b>Team & Bulk Orders</b><small>Get a quote →</small></a></div>
-<section id="collection"><div class="section-head"><div><span class="eyebrow">CURATED FOR YOUR STYLE</span><h2>Featured <em style="color:var(--lime)">Collection</em></h2><p>Find your fit. Make your statement.</p></div><a class="ghost" href="https://www.facebook.com/share/1A9A6SuVub/">More Products ↗</a></div><div class="grid">
+<section id="collection"><div class="section-head"><div><span class="eyebrow">CURATED FOR YOUR STYLE</span><h2>Featured <em style="color:var(--lime)">Collection</em></h2><p>Find your fit. Make your statement.</p></div><a class="ghost" href="https://www.facebook.com/share/1A9A6SuVub/">More Products ↗</a></div><div class="fb-catalog-tools" aria-label="Product search and filters">
+<label class="fb-catalog-search"><span class="fb-sr-only">Search products</span><span aria-hidden="true">⌕</span><input id="fb-catalog-search" type="search" placeholder="Search jerseys, hoodies, tracksuits…" autocomplete="off"></label>
+<div class="fb-filter-chips" role="group" aria-label="Filter products by category">
+<button type="button" class="fb-filter-chip active" data-filter="all" aria-pressed="true">All</button><button type="button" class="fb-filter-chip" data-filter="jersey" aria-pressed="false">Jerseys</button><button type="button" class="fb-filter-chip" data-filter="tshirt" aria-pressed="false">T-shirts</button><button type="button" class="fb-filter-chip" data-filter="hoodie" aria-pressed="false">Hoodies</button><button type="button" class="fb-filter-chip" data-filter="tracksuit" aria-pressed="false">Tracksuits</button><button type="button" class="fb-filter-chip" data-filter="other" aria-pressed="false">Other Apparel</button>
+</div><div class="fb-catalog-meta"><span id="fb-product-count" aria-live="polite">Showing all products</span><button type="button" id="fb-filter-reset">Reset filters</button></div></div>
+<div class="grid" id="fb-product-grid">
 <article class="product"><img width="800" height="940" loading="lazy" decoding="async" src="FC-Barcelona-Full-Sleeve-Home-Authentic-Jersey-2026-27.jpg" alt="FC Barcelona home jersey 2026-27"><div class="product-info"><h3>FC Barcelona Home Jersey 2026/27</h3><div class="price-line"><span class="price-now">৳1,233</span><span class="price-old">৳1,450</span><span class="discount-tag">15% OFF</span></div><p>Match-day style, everyday comfort.</p><a class="pill" href="https://www.facebook.com/share/1A9A6SuVub/">Order / Details</a></div></article>
 <article class="product"><img width="800" height="940" loading="lazy" decoding="async" src="jersey-barca-away.jpg" alt="Person wearing FC Barcelona away jersey"><div class="product-info"><h3>FC Barcelona Away Jersey</h3><p>Barcelona away colours and match-day style. See the jersey worn in a real-life photo.</p><a class="pill" href="https://www.facebook.com/share/1A9A6SuVub/">Order / Details</a></div></article>
 <article class="product"><img width="800" height="940" loading="lazy" decoding="async" src="FB_IMG_1795373551751.jpg" alt="The Caption custom team jersey"><div class="product-info"><h3>The Caption — Custom Football Team</h3><p>A standout custom team jersey made for your crew. Personalize it with your team identity, name and branding.</p><a class="pill" href="https://www.facebook.com/share/1A9A6SuVub/">Order / Details</a></div></article>
@@ -779,4 +784,47 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 .fb-reel-card img{width:100%;height:100%;object-fit:cover;object-position:center}
 @media(max-width:600px){#collection .product>img,.product img{aspect-ratio:1/1!important;max-height:none}.fb-reel-card{aspect-ratio:1/1!important;max-height:none}}
 </style>
+
+<!-- Product discovery, image viewer and mobile usability -->
+<style>
+.fb-catalog-tools{margin:18px 0 22px;padding:16px;border:1px solid var(--line,#343434);border-radius:15px;background:linear-gradient(145deg,#141510,#0e100f)}
+.fb-catalog-search{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border:1px solid #55513b;border-radius:10px;background:#090b0a;color:#e9bd55;font-size:23px}
+.fb-catalog-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:15px}
+.fb-catalog-search input::placeholder{color:#92958e}
+.fb-filter-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.fb-filter-chip{border:1px solid #5b5136;border-radius:999px;padding:8px 13px;background:#171915;color:#e9e5d8;font:600 13px system-ui;cursor:pointer}
+.fb-filter-chip.active,.fb-filter-chip:hover{background:#e9bd55;color:#15120b;border-color:#e9bd55}
+.fb-catalog-meta{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:12px;color:#a9aaa2;font-size:12px}
+#fb-filter-reset{border:0;background:transparent;color:#f0cf82;text-decoration:underline;cursor:pointer;font:inherit}
+#fb-product-grid .product[hidden]{display:none!important}
+#fb-product-grid .product>img{object-fit:contain!important;background:linear-gradient(145deg,#191b19,#0c0f0e)!important;padding:10px;cursor:zoom-in}
+.fb-lightbox{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.92);backdrop-filter:blur(8px)}
+.fb-lightbox.open{display:flex}
+.fb-lightbox-panel{position:relative;width:min(92vw,680px);max-height:90vh;display:flex;flex-direction:column;align-items:center;gap:12px}
+.fb-lightbox img{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;object-fit:contain;border-radius:12px;background:#111}
+.fb-lightbox-caption{color:#f7f1df;text-align:center;font:600 14px/1.5 system-ui}
+.fb-lightbox-close{position:absolute;right:-8px;top:-46px;width:40px;height:40px;border:1px solid #8c7545;border-radius:50%;background:#17140e;color:#fff;font-size:25px;cursor:pointer}
+.fb-no-results{grid-column:1/-1;padding:28px;text-align:center;border:1px dashed #62563b;border-radius:14px;color:#c8c2b3}
+.fb-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:600px){.fb-catalog-tools{padding:12px}.fb-filter-chips{gap:6px}.fb-filter-chip{padding:8px 10px;font-size:12px}.fb-catalog-meta{font-size:11px}#fb-product-grid .product>img{padding:6px}}
+@media(prefers-reduced-motion:reduce){.fb-lightbox{backdrop-filter:none}}
+</style>
+<div class="fb-lightbox" id="fb-product-lightbox" role="dialog" aria-modal="true" aria-label="Product image preview"><div class="fb-lightbox-panel"><button class="fb-lightbox-close" type="button" aria-label="Close image preview">×</button><img src="" alt=""><div class="fb-lightbox-caption"></div></div></div>
+<script>
+(()=> {
+ const grid=document.getElementById('fb-product-grid');if(!grid)return;
+ const cards=[...grid.querySelectorAll('.product')],search=document.getElementById('fb-catalog-search'),count=document.getElementById('fb-product-count'),chips=[...document.querySelectorAll('.fb-filter-chip')],reset=document.getElementById('fb-filter-reset');
+ const categories=[{key:'jersey',re:/jersey|football|barcelona|photographer.*cinematographer/i},{key:'tshirt',re:/t.?shirt|tee/i},{key:'hoodie',re:/hoodie/i},{key:'tracksuit',re:/tracksuit/i}];
+ cards.forEach(card=>{const text=card.innerText||'';const found=categories.filter(x=>x.re.test(text)).map(x=>x.key);card.dataset.categories=found.length?found.join(' '):'other';const img=card.querySelector(':scope > img');if(img){img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','Enlarge '+(card.querySelector('h3')?.textContent||img.alt||'product image'))}});
+ const empty=document.createElement('div');empty.className='fb-no-results';empty.hidden=true;empty.textContent='No matching products found. Try another search or reset the filters.';grid.appendChild(empty);
+ let active='all';function apply(){const q=(search.value||'').trim().toLocaleLowerCase();let visible=0;cards.forEach(card=>{const cats=(card.dataset.categories||'').split(' ');const mc=active==='all'||cats.includes(active);const mt=!q||(card.innerText+' '+[...card.querySelectorAll('img')].map(i=>i.alt).join(' ')).toLocaleLowerCase().includes(q);const show=mc&&mt;card.hidden=!show;if(show)visible++});empty.hidden=visible!==0;count.textContent='Showing '+visible+' of '+cards.length+' products'}
+ chips.forEach(chip=>chip.addEventListener('click',()=>{active=chip.dataset.filter||'all';chips.forEach(b=>{const on=b===chip;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});apply()}));
+ search.addEventListener('input',apply);reset.addEventListener('click',()=>{active='all';search.value='';chips.forEach(b=>{const on=b.dataset.filter==='all';b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});apply();search.focus()});apply();
+ const lightbox=document.getElementById('fb-product-lightbox'),large=lightbox.querySelector('img'),caption=lightbox.querySelector('.fb-lightbox-caption'),close=lightbox.querySelector('.fb-lightbox-close');let lastFocus=null;
+ function openImage(img){lastFocus=img;large.src=img.currentSrc||img.src;large.alt=img.alt||'Fashion Buddy product image';caption.textContent=img.closest('.product')?.querySelector('h3')?.textContent||img.alt||'Fashion Buddy';lightbox.classList.add('open');document.body.style.overflow='hidden';close.focus()}
+ function closeImage(){lightbox.classList.remove('open');large.removeAttribute('src');document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+ cards.forEach(card=>{const img=card.querySelector(':scope > img');if(!img)return;img.addEventListener('click',()=>openImage(img));img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openImage(img)}})});
+ close.addEventListener('click',closeImage);lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeImage()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lightbox.classList.contains('open'))closeImage()});
+})();
+</script>
 </body></html>
