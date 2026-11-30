@@ -771,4 +771,12 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 @media(max-width:767px){#fb-whatsapp-contact{display:none!important}#fb-wa-helper{bottom:82px!important;right:12px!important}#fb-music-toggle{bottom:145px!important;right:12px!important}#fb-wa-panel{max-height:65vh;overflow:auto}}
 @media(min-width:768px){#fb-whatsapp-contact{bottom:24px!important}#fb-wa-helper{bottom:82px!important;right:16px!important}#fb-music-toggle{bottom:145px!important;right:16px!important}}
 </style>
+
+<!-- Final product and reel image proportion fix -->
+<style>
+#collection .product>img,.product img{display:block;width:100%;aspect-ratio:1/1!important;height:auto;max-height:320px;object-fit:cover;object-position:center;border-radius:12px}
+.fb-reel-card{aspect-ratio:1/1!important;max-height:320px}
+.fb-reel-card img{width:100%;height:100%;object-fit:cover;object-position:center}
+@media(max-width:600px){#collection .product>img,.product img{aspect-ratio:1/1!important;max-height:none}.fb-reel-card{aspect-ratio:1/1!important;max-height:none}}
+</style>
 </body></html>
