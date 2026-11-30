@@ -850,7 +850,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
   }
   const messages=[
     {lang:'en-US',text:'Welcome to the Fashion Buddy website. Discover your favourite custom apparel with us.',gender:'male'},
-    {lang:'bn-BD',text:'Fashion Buddy Website-এ আপনাকে স্বাগতম। আমাদের সঙ্গে আপনার পছন্দের কাস্টম অ্যাপারেল খুঁজে নিন।',gender:'female'}
+    {lang:'bn-BD',text:'Fashion Buddy Website-এ আপনাকে স্বাগতম! আমাদের সঙ্গে আপনার পছন্দের কাস্টম অ্যাপারেল খুঁজে নিন।',gender:'female'}
   ];
   let availableVoices=window.speechSynthesis.getVoices()||[];
   const refreshVoices=()=>{availableVoices=window.speechSynthesis.getVoices()||[]};
@@ -877,7 +877,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
       }
       const item=messages[index++];
       const utterance=new SpeechSynthesisUtterance(item.text);
-      utterance.lang=item.lang;utterance.rate=.94;utterance.pitch=item.gender==='female'?1.08:.96;utterance.volume=1;
+      utterance.lang=item.lang;utterance.rate=item.gender==='female'?1.02:.94;utterance.pitch=item.gender==='female'?1.18:.96;utterance.volume=1;
       const voice=chooseVoice(item);if(voice)utterance.voice=voice;
       utterance.onend=()=>window.setTimeout(speakNext,350);
       utterance.onerror=()=>{if(index<messages.length)speakNext();else{button.textContent='↻ আবার শুনুন'}};
