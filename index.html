@@ -842,4 +842,5 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 (()=>{const btn=document.getElementById('fb-welcome-play'),audio=document.getElementById('fb-welcome-audio');if(!btn||!audio)return;function play(){audio.pause();audio.currentTime=0;audio.play().then(()=>{btn.textContent='■ Stop Welcome'}).catch(()=>{btn.textContent='▶ Listen to Welcome'})}btn.addEventListener('click',()=>{if(!audio.paused){audio.pause();btn.textContent='▶ Listen to Welcome'}else play()});audio.addEventListener('ended',()=>btn.textContent='↻ Replay Welcome');})();
 </script>
 
+<script src="/scripts/whatsapp-source-attribution.js" defer></script>
 </body></html>
