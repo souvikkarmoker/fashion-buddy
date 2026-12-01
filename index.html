@@ -853,8 +853,10 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 <script>
 (()=>{const o=document.getElementById('fb-welcome-overlay'),card=document.getElementById('fb-welcome-card'),c=document.getElementById('fb-welcome-close'),b=document.getElementById('fb-welcome-voice'),a=document.getElementById('fb-welcome-audio');if(!o||!a||!b||!card)return;let gone=false,started=false;
 function dismiss(){if(gone)return;gone=true;o.style.transition='opacity .35s,transform .35s';o.style.opacity='0';o.style.transform='translateY(-12px)';window.setTimeout(()=>o.remove(),360)}
-async function playFromGesture(){if(started)return;try{a.currentTime=0;await a.play();started=true;b.textContent='✨ Welcome Voice Playing';b.disabled=true}catch(e){b.textContent='🔊 Tap to hear welcome';}}
-/* Browsers require a genuine user gesture for unmuted audio; autoplay is not forced. */
+async function attemptAutoplay(){if(started)return;try{a.currentTime=0;await a.play();started=true;b.textContent='✨ Welcome Voice Playing';b.disabled=true}catch(e){/* Keep fallback discreet; don't display an autoplay-blocked warning. */}}
+async function playFromGesture(){attemptAutoplay();}
+/* Attempt unmuted playback on entry; browsers may reject this until interaction. */
+attemptAutoplay();
 card.addEventListener('click',e=>{if(e.target===c)return;playFromGesture()});b.addEventListener('click',e=>{e.stopPropagation();playFromGesture()});c?.addEventListener('click',dismiss);a.addEventListener('ended',()=>{b.textContent='🔊 Tap to hear welcome';b.disabled=false;});window.setTimeout(dismiss,9000);
 })();
 </script>
