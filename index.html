@@ -830,16 +830,17 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 })();
 </script>
 
-<!-- Fashion Buddy welcome audio -->
+<!-- Fashion Buddy auto welcome: greeting message + best-effort audio autoplay -->
 <style>
-#fb-welcome-voice{position:fixed;top:76px;right:14px;z-index:10002;display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid #9b7934;border-radius:12px;background:rgba(15,14,10,.96);color:#fff3cf;box-shadow:0 8px 24px #0008;font:600 12px/1.3 system-ui,sans-serif;backdrop-filter:blur(10px)}
-#fb-welcome-voice button{min-height:36px;border:1px solid #79612e;border-radius:8px;background:linear-gradient(135deg,#ffe69a,#e8b82e);color:#171107;padding:7px 12px;font:inherit;font-weight:800;cursor:pointer}
-@media(max-width:520px){#fb-welcome-voice{top:68px;right:8px;padding:7px 8px;font-size:11px}#fb-welcome-voice button{min-height:33px;padding:6px 9px}}
+#fb-welcome-overlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.78);backdrop-filter:blur(9px);animation:fb-w-in .35s ease}
+#fb-welcome-card{position:relative;width:min(460px,100%);padding:30px 24px 26px;border:1px solid #c49a3c;border-radius:18px;background:linear-gradient(145deg,#211a0c,#10100e 70%);text-align:center;box-shadow:0 20px 70px #000b;color:#fff4d7}
+#fb-welcome-card .fb-w-mark{font-size:30px;margin-bottom:10px}#fb-welcome-card h2{font:800 clamp(25px,7vw,34px)/1.1 system-ui,sans-serif;letter-spacing:-.04em;margin:8px 0;color:#f3c744}#fb-welcome-card p{font:15px/1.7 system-ui,sans-serif;color:#e1d8c2;margin:12px 0}#fb-welcome-card .fb-w-tag{font:700 11px system-ui,sans-serif;letter-spacing:.2em;color:#f3c744;text-transform:uppercase}
+#fb-welcome-close{position:absolute;top:10px;right:12px;width:36px;height:36px;border:1px solid #675329;border-radius:50%;background:#15130d;color:#f8e7bb;font-size:22px;cursor:pointer}
+@keyframes fb-w-in{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){#fb-welcome-overlay{animation:none}}
 </style>
-<div id="fb-welcome-voice" aria-label="Fashion Buddy welcome voice"><span aria-hidden="true">🔊</span><button id="fb-welcome-play" type="button">▶ Listen to Welcome</button></div>
-<audio id="fb-welcome-audio" preload="metadata" src="./ElevenLabs_2026-11-30T18_57_54_Viraj - Rich, Confident and Expressive_eleven_v4_ 11.mp3"></audio>
+<div id="fb-welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="fb-welcome-title"><div id="fb-welcome-card"><button id="fb-welcome-close" type="button" aria-label="Close welcome message">×</button><div class="fb-w-mark" aria-hidden="true">✦</div><div class="fb-w-tag">Welcome to Fashion Buddy</div><h2 id="fb-welcome-title">Wear Your Identity.</h2><p>Discover premium custom apparel, designed to match your style and express your identity. From custom T-shirts and sports jerseys to hoodies and more — we bring your ideas to life.</p><p><strong>Quality that speaks for your brand.</strong></p></div></div>
+<audio id="fb-welcome-audio" preload="auto" src="./ElevenLabs_2026-11-30T18_57_54_Viraj - Rich, Confident and Expressive_eleven_v4_ 11.mp3"></audio>
 <script>
-(()=>{const btn=document.getElementById('fb-welcome-play'),audio=document.getElementById('fb-welcome-audio');if(!btn||!audio)return;function play(){audio.pause();audio.currentTime=0;audio.play().then(()=>{btn.textContent='■ Stop Welcome'}).catch(()=>{btn.textContent='▶ Listen to Welcome'})}btn.addEventListener('click',()=>{if(!audio.paused){audio.pause();btn.textContent='▶ Listen to Welcome'}else play()});audio.addEventListener('ended',()=>btn.textContent='↻ Replay Welcome');})();
+(()=>{const overlay=document.getElementById('fb-welcome-overlay'),close=document.getElementById('fb-welcome-close'),audio=document.getElementById('fb-welcome-audio');if(!overlay||!audio)return;function dismiss(){overlay.style.opacity='0';overlay.style.transition='opacity .25s';window.setTimeout(()=>overlay.remove(),260)}close?.addEventListener('click',dismiss);overlay.addEventListener('click',e=>{if(e.target===overlay)dismiss()});window.setTimeout(dismiss,8500);audio.play().catch(()=>{/* browsers may block sound autoplay; greeting still appears */});})();
 </script>
-
 </body></html>
