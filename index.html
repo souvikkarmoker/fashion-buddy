@@ -830,7 +830,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 })();
 </script>
 
-<!-- Welcome popup: discreet autoplay attempt with neutral voice button -->
+<!-- Welcome popup: start audio directly from a user gesture for browser-compatible playback -->
 <style>
 #fb-welcome-overlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:flex-start;justify-content:center;padding:14px;pointer-events:none;background:transparent}
 #fb-welcome-card{pointer-events:auto;position:relative;width:min(520px,100%);padding:18px;border:1px solid #c49a3c;border-radius:14px;background:linear-gradient(145deg,#211a0cf5,#10100ef5);text-align:center;box-shadow:0 14px 45px #0008;color:#fff4d7;overflow:hidden;animation:fb-toast-in .55s ease both}
@@ -840,21 +840,22 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 #fb-welcome-card .fb-w-tag{font:700 10px system-ui;letter-spacing:.18em;color:#f3c744;text-transform:uppercase}
 #fb-welcome-close{position:absolute;top:8px;right:9px;width:32px;height:32px;border:1px solid #675329;border-radius:50%;background:#15130d;color:#f8e7bb;font-size:21px;cursor:pointer}
 #fb-welcome-voice{display:block;margin:14px auto 0;padding:11px 18px;border:1px solid #d5ad50;border-radius:999px;background:linear-gradient(135deg,#ffe69a,#e8b82e);color:#151009;font:800 14px system-ui;cursor:pointer}
+#fb-welcome-card.fb-startable{cursor:pointer}
 @keyframes fb-toast-in{from{opacity:0;transform:translateY(-15px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#fb-welcome-card{animation:none}}
 </style>
 <div id="fb-welcome-overlay" role="dialog" aria-modal="false" aria-labelledby="fb-welcome-title">
-<div id="fb-welcome-card"><button id="fb-welcome-close" type="button" aria-label="Close welcome message">×</button>
+<div id="fb-welcome-card" class="fb-startable" title="Tap to start welcome voice"><button id="fb-welcome-close" type="button" aria-label="Close welcome message">×</button>
 <div class="fb-w-mark" aria-hidden="true">✦</div><div class="fb-w-tag">Welcome to Fashion Buddy</div>
 <h2 id="fb-welcome-title">Wear Your Identity.</h2><p>Premium custom apparel made to express your identity.</p>
-<button id="fb-welcome-voice" type="button">🔊 Play Welcome Voice</button></div></div>
+<button id="fb-welcome-voice" type="button">🔊 Tap to hear welcome</button></div></div>
 <audio id="fb-welcome-audio" preload="auto" playsinline src="/ElevenLabs_2026-11-30T18_57_54_Viraj%20-%20Rich%2C%20Confident%20and%20Expressive_eleven_v4_%2011.mp3"></audio>
 <script>
-(()=>{const o=document.getElementById('fb-welcome-overlay'),c=document.getElementById('fb-welcome-close'),b=document.getElementById('fb-welcome-voice'),a=document.getElementById('fb-welcome-audio');if(!o||!a||!b)return;let gone=false,started=false;
+(()=>{const o=document.getElementById('fb-welcome-overlay'),card=document.getElementById('fb-welcome-card'),c=document.getElementById('fb-welcome-close'),b=document.getElementById('fb-welcome-voice'),a=document.getElementById('fb-welcome-audio');if(!o||!a||!b||!card)return;let gone=false,started=false;
 function dismiss(){if(gone)return;gone=true;o.style.transition='opacity .35s,transform .35s';o.style.opacity='0';o.style.transform='translateY(-12px)';window.setTimeout(()=>o.remove(),360)}
-async function play(){if(started)return;try{a.currentTime=0;await a.play();started=true;b.textContent='🔊 Welcome Voice';b.disabled=false}catch(e){/* Silently keep the neutral button; browser autoplay permission cannot be bypassed. */b.textContent='🔊 Play Welcome Voice';}}
-c?.addEventListener('click',dismiss);b.addEventListener('click',play);a.addEventListener('ended',()=>{b.textContent='🔊 Play Welcome Voice';});
-play();window.addEventListener('pointerdown',()=>{if(!started)play()},{once:true,passive:true});window.addEventListener('keydown',()=>{if(!started)play()},{once:true});window.addEventListener('touchstart',()=>{if(!started)play()},{once:true,passive:true});window.setTimeout(dismiss,9000);
+async function playFromGesture(){if(started)return;try{a.currentTime=0;await a.play();started=true;b.textContent='✨ Welcome Voice Playing';b.disabled=true}catch(e){b.textContent='🔊 Tap to hear welcome';}}
+/* Browsers require a genuine user gesture for unmuted audio; autoplay is not forced. */
+card.addEventListener('click',e=>{if(e.target===c)return;playFromGesture()});b.addEventListener('click',e=>{e.stopPropagation();playFromGesture()});c?.addEventListener('click',dismiss);a.addEventListener('ended',()=>{b.textContent='🔊 Tap to hear welcome';b.disabled=false;});window.setTimeout(dismiss,9000);
 })();
 </script>
 </body></html>
