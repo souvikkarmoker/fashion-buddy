@@ -853,11 +853,12 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 <script>
 (()=>{const o=document.getElementById('fb-welcome-overlay'),card=document.getElementById('fb-welcome-card'),c=document.getElementById('fb-welcome-close'),b=document.getElementById('fb-welcome-voice'),a=document.getElementById('fb-welcome-audio');if(!o||!a||!b||!card)return;let gone=false,started=false;
 function dismiss(){if(gone)return;gone=true;o.style.transition='opacity .35s,transform .35s';o.style.opacity='0';o.style.transform='translateY(-12px)';window.setTimeout(()=>o.remove(),360)}
-async function attemptAutoplay(){if(started)return;try{a.currentTime=0;await a.play();started=true;b.textContent='✨ Welcome Voice Playing';b.disabled=true}catch(e){/* Keep fallback discreet; don't display an autoplay-blocked warning. */}}
-async function playFromGesture(){attemptAutoplay();}
-/* Attempt unmuted playback on entry; browsers may reject this until interaction. */
-attemptAutoplay();
-card.addEventListener('click',e=>{if(e.target===c)return;playFromGesture()});b.addEventListener('click',e=>{e.stopPropagation();playFromGesture()});c?.addEventListener('click',dismiss);a.addEventListener('ended',()=>{b.textContent='🔊 Tap to hear welcome';b.disabled=false;});window.setTimeout(dismiss,9000);
+async function attemptAutoplay(){if(started)return;try{a.currentTime=0;const p=a.play();if(p&&typeof p.then==='function'){await p;}started=true;b.textContent='✨ Welcome Voice Playing';b.disabled=true}catch(e){/* Browser autoplay permission may reject silently. */}}
+function playFromGesture(){attemptAutoplay();}
+/* Best-effort on entry, then immediate retry inside genuine touch/click/key gestures. */
+a.load();attemptAutoplay();
+function gesture(e){if(e&&e.target===c)return;if(!started)attemptAutoplay();}
+card.addEventListener('pointerdown',gesture,{passive:true});card.addEventListener('touchstart',gesture,{passive:true});card.addEventListener('click',gesture);b.addEventListener('click',e=>{e.stopPropagation();playFromGesture()});c?.addEventListener('click',dismiss);a.addEventListener('ended',()=>{b.textContent='🔊 Tap to hear welcome';b.disabled=false;});window.setTimeout(dismiss,9000);
 })();
 </script>
 </body></html>
