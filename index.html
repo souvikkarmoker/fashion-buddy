@@ -846,4 +846,10 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 <script>
 (()=>{const o=document.getElementById('fb-welcome-overlay'),c=document.getElementById('fb-welcome-close');if(!o)return;let gone=false;function dismiss(){if(gone)return;gone=true;o.style.transition='opacity .35s,transform .35s';o.style.opacity='0';o.style.transform='translateY(-12px)';window.setTimeout(()=>o.remove(),360)}c?.addEventListener('click',dismiss);window.setTimeout(dismiss,4200);})();
 </script>
+
+<!-- Welcome voice: user-triggered playback to respect mobile autoplay rules -->
+<style>#fb-welcome-voice{display:block;margin:12px auto 0;padding:10px 16px;border:1px solid #d5ad50;border-radius:999px;background:#19140b;color:#f5d77e;font:700 13px system-ui;cursor:pointer}#fb-welcome-voice:active{transform:scale(.97)}</style>
+<button id="fb-welcome-voice" type="button">🔊 Listen to Welcome</button>
+<audio id="fb-welcome-audio" preload="none" src="/ElevenLabs_2026-11-30T18_57_54_Viraj%20-%20Rich%2C%20Confident%20and%20Expressive_eleven_v4_%2011.mp3"></audio>
+<script>(()=>{const b=document.getElementById('fb-welcome-voice'),a=document.getElementById('fb-welcome-audio');if(!b||!a)return;b.addEventListener('click',async()=>{try{a.currentTime=0;await a.play();b.textContent='🔊 Welcome voice playing…';a.onended=()=>b.textContent='🔊 Listen to Welcome'}catch(e){b.textContent='Audio unavailable — try again';}})})();</script>
 </body></html>
