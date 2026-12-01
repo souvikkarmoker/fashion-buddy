@@ -830,7 +830,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 })();
 </script>
 
-<!-- Welcome popup with integrated ElevenLabs voice button -->
+<!-- Welcome popup: autoplay on arrival, with fallback button if browser blocks sound -->
 <style>
 #fb-welcome-overlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:flex-start;justify-content:center;padding:14px;pointer-events:none;background:transparent}
 #fb-welcome-card{pointer-events:auto;position:relative;width:min(520px,100%);padding:18px;border:1px solid #c49a3c;border-radius:14px;background:linear-gradient(145deg,#211a0cf5,#10100ef5);text-align:center;box-shadow:0 14px 45px #0008;color:#fff4d7;overflow:hidden;animation:fb-toast-in .55s ease both}
@@ -845,18 +845,18 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 @media(prefers-reduced-motion:reduce){#fb-welcome-card{animation:none}}
 </style>
 <div id="fb-welcome-overlay" role="dialog" aria-modal="false" aria-labelledby="fb-welcome-title">
-<div id="fb-welcome-card">
-<button id="fb-welcome-close" type="button" aria-label="Close welcome message">×</button>
+<div id="fb-welcome-card"><button id="fb-welcome-close" type="button" aria-label="Close welcome message">×</button>
 <div class="fb-w-mark" aria-hidden="true">✦</div><div class="fb-w-tag">Welcome to Fashion Buddy</div>
 <h2 id="fb-welcome-title">Wear Your Identity.</h2><p>Premium custom apparel made to express your identity.</p>
-<button id="fb-welcome-voice" type="button">🔊 Play Welcome Voice</button>
-</div></div>
-<audio id="fb-welcome-audio" preload="auto" src="/ElevenLabs_2026-11-30T18_57_54_Viraj%20-%20Rich%2C%20Confident%20and%20Expressive_eleven_v4_%2011.mp3"></audio>
+<button id="fb-welcome-voice" type="button">🔊 Play Welcome Voice</button></div></div>
+<audio id="fb-welcome-audio" preload="auto" playsinline src="/ElevenLabs_2026-11-30T18_57_54_Viraj%20-%20Rich%2C%20Confident%20and%20Expressive_eleven_v4_%2011.mp3"></audio>
 <script>
 (()=>{const o=document.getElementById('fb-welcome-overlay'),c=document.getElementById('fb-welcome-close'),b=document.getElementById('fb-welcome-voice'),a=document.getElementById('fb-welcome-audio');if(!o||!a||!b)return;let gone=false,started=false;
 function dismiss(){if(gone)return;gone=true;o.style.transition='opacity .35s,transform .35s';o.style.opacity='0';o.style.transform='translateY(-12px)';window.setTimeout(()=>o.remove(),360)}
-async function play(){if(started)return;try{await a.play();started=true;b.textContent='✨ Welcome Voice Playing';b.disabled=true}catch(e){b.textContent='🔊 Tap to Play Welcome Voice'}}
-c?.addEventListener('click',dismiss);b.addEventListener('click',play);a.addEventListener('ended',()=>{b.textContent='✨ Welcome to Fashion Buddy';});window.addEventListener('load',()=>{play();},{once:true});window.setTimeout(dismiss,9000);
+async function play(){if(started)return;try{a.currentTime=0;await a.play();started=true;b.textContent='✨ Welcome Voice Playing';b.disabled=true}catch(e){b.textContent='🔊 Autoplay blocked — tap to play'}}
+c?.addEventListener('click',dismiss);b.addEventListener('click',play);a.addEventListener('ended',()=>{b.textContent='✨ Welcome to Fashion Buddy';});
+/* Try autoplay as soon as page script executes, then retry at load. Browsers may block unmuted autoplay. */
+play();window.addEventListener('load',play,{once:true});window.setTimeout(dismiss,9000);
 })();
 </script>
 </body></html>
