@@ -855,8 +855,12 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 function dismiss(){if(gone)return;gone=true;o.style.transition='opacity .35s,transform .35s';o.style.opacity='0';o.style.transform='translateY(-12px)';window.setTimeout(()=>o.remove(),360)}
 async function play(){if(started)return;try{a.currentTime=0;await a.play();started=true;b.textContent='✨ Welcome Voice Playing';b.disabled=true}catch(e){b.textContent='🔊 Autoplay blocked — tap to play'}}
 c?.addEventListener('click',dismiss);b.addEventListener('click',play);a.addEventListener('ended',()=>{b.textContent='✨ Welcome to Fashion Buddy';});
-/* Try autoplay as soon as page script executes, then retry at load. Browsers may block unmuted autoplay. */
-play();window.addEventListener('load',play,{once:true});window.setTimeout(dismiss,9000);
+/* Autoplay attempt + gesture fallback: browsers cannot be forced to allow unmuted autoplay.
+   Any first tap/click/key interaction on the page starts the welcome audio if blocked. */
+play();
+function unlock(){if(!started){play()}window.removeEventListener('pointerdown',unlock);window.removeEventListener('keydown',unlock);window.removeEventListener('touchstart',unlock)}
+window.addEventListener('pointerdown',unlock,{once:true,passive:true});window.addEventListener('keydown',unlock,{once:true});window.addEventListener('touchstart',unlock,{once:true,passive:true});
+window.setTimeout(()=>{if(started||gone)dismiss()},12000);
 })();
 </script>
 </body></html>
