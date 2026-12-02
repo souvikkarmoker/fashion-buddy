@@ -386,6 +386,25 @@ footer{border-top-color:#c5ff3930}
 @media(max-width:800px){.hero{min-height:470px;border-radius:16px}}
 @media(max-width:520px){.hero{min-height:440px;border-radius:15px}.pill{border-radius:999px}}
 
+
+/* Separate, scrollable product rows for Suit and Monipuri Shirt collections */
+.fb-featured-collections{display:grid;gap:34px;margin:10px 0 34px}
+.fb-feature-row-section{min-width:0;padding:22px 0 8px;border-top:1px solid #8e6c274d}
+.fb-collection-note{color:var(--gold-light);font-size:13px;font-weight:800;white-space:nowrap;border:1px solid #8e6c2766;padding:9px 12px;border-radius:4px}
+.fb-feature-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:2px 2px 14px}
+.fb-feature-row .product{min-width:0;scroll-snap-align:start}
+.fb-feature-row .product img{aspect-ratio:4/5;object-fit:cover}
+.fb-feature-row .product-info{padding:14px}
+.fb-feature-row .product-info h3{font-size:15px;line-height:1.35}
+.fb-feature-row .product-info p{font-size:12px;min-height:34px}
+.fb-feature-row .price-line{gap:6px}
+.fb-feature-row .price-now{font-size:17px}
+.fb-feature-row .product-info .pill{font-size:12px;padding:10px 7px}
+.fb-suit-row{grid-auto-columns:calc((100% - 70px)/6)}
+.fb-shirt-row{grid-auto-columns:calc((100% - 42px)/4)}
+@media(max-width:900px){.fb-suit-row{grid-auto-columns:220px}.fb-shirt-row{grid-auto-columns:220px}}
+@media(max-width:520px){.fb-feature-row-section .section-head{flex-direction:row;align-items:center}.fb-collection-note{font-size:11px;padding:7px 8px}.fb-suit-row{grid-auto-columns:190px}.fb-shirt-row{grid-auto-columns:190px}}
+
 </style><style id="fashion-buddy-premium-theme">
 :root{--bg:#090909;--panel:#141312;--text:#f7f3ec;--muted:#b9b0a3;--lime:#d6b56d;--line:#393126;--gold:#d6b56d;--gold-light:#f0d9a2}
 body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
@@ -572,7 +591,30 @@ footer{border-top:1px solid #26708d!important;color:#a8bfd2!important}
 <header class="wrap nav"><a class="logo" href="#"><img src="logo.webp" width="300" height="88" alt="Fashion Buddy logo" decoding="async"></a><nav class="navlinks"><a href="#">Home</a><a href="#collection">Collection</a><a href="#size-chart">Size Chart</a><a href="#order-rules">Order Rules</a><a href="#custom">Custom Design</a><a href="/jersey-studio.html">Jersey Studio</a><a href="/reviews.html">Reviews</a><a href="#about">Why Fashion Buddy</a><a href="/advertise.html">Advertise</a></nav><a class="pill" href="https://www.facebook.com/share/1A9A6SuVub/">Order / Contact ↗</a></header>
 <main class="wrap"><section class="hero fade"><div class="hero-content"><span class="eyebrow">YOUR STYLE. YOUR IDENTITY.</span><h1>FASHION BUDDY<br><em>WEAR YOUR IDENTITY.</em></h1><p>Premium jerseys, custom tees and everyday streetwear made for teams, creators and people with their own style.</p><div class="hero-actions"><a class="pill" href="#collection">Explore Collection ↗</a><a class="ghost" href="#custom">Create Custom Wear</a></div></div></section>
 <div class="category-strip"><a class="category" href="#collection"><span>⚽</span><b>Sports Jerseys</b><small>Explore →</small></a><a class="category" href="#collection"><span>👕</span><b>Custom T-Shirts</b><small>Explore →</small></a><a class="category" href="#collection"><span>🧥</span><b>Hoodies</b><small>Explore →</small></a><a class="category" href="#collection"><span>🧢</span><b>Caps & Accessories</b><small>Explore →</small></a><a class="category" href="#custom"><span>✦</span><b>Team & Bulk Orders</b><small>Get a quote →</small></a></div>
-<section id="collection"><div class="section-head"><div><span class="eyebrow">CURATED FOR YOUR STYLE</span><h2>Featured <em style="color:var(--lime)">Collection</em></h2><p>Find your fit. Make your statement.</p></div><a class="ghost" href="https://www.facebook.com/share/1A9A6SuVub/">More Products ↗</a></div><div class="fb-catalog-tools" aria-label="Product search and filters">
+<section id="collection"><div class="section-head"><div><span class="eyebrow">CURATED FOR YOUR STYLE</span><h2>Featured <em style="color:var(--lime)">Collection</em></h2><p>Find your fit. Make your statement.</p></div><a class="ghost" href="https://www.facebook.com/share/1A9A6SuVub/">More Products ↗</a></div>
+<div class="fb-featured-collections">
+<section class="fb-feature-row-section" aria-labelledby="suit-collection-title">
+  <div class="section-head"><div><span class="eyebrow">FORMAL • SMART • TIMELESS</span><h2 id="suit-collection-title">Suit <em style="color:var(--gold)">Collection</em></h2><p>Premium formal looks for occasions, celebrations and everyday confidence.</p></div><span class="fb-collection-note">Starting ৳5,000 · 10% OFF</span></div>
+  <div class="fb-feature-row fb-suit-row">
+    <article class="product"><img width="420" height="620" loading="lazy" decoding="async" src="suit-sand.webp" alt="Sand beige formal two-piece suit"><div class="product-info"><h3>Sand Beige Suit</h3><p>Classic light neutral formal look.</p><div class="price-line"><span class="price-now">From ৳4,500</span><span class="price-old">৳5,000</span><span class="discount-tag">10% OFF</span></div><a class="pill" href="https://www.facebook.com/share/1A9A6SuVub/">Order / Details</a></div></article>
+    <article class="product"><img width="420" height="620" loading="lazy" decoding="async" src="suit-grey.webp" alt="Grey formal two-piece suit"><div class="product-info"><h3>Classic Grey Suit</h3><p>Clean, versatile and refined.</p><div class="price-line"><span class="price-now">From ৳4,500</span><span class="price-old">৳5,000</span><span class="discount-tag">10% OFF</span></div><a class="pill" href="https://www.facebook.com/share/1A9A6SuVub/">Order / Details</a></div></article>
+    <article class="product"><img width="420" height="620" loading="lazy" decoding="async" src="suit-charcoal.webp" alt="Dark charcoal check formal suit"><div class="product-info"><h3>Charcoal Check Suit</h3><p>Subtle pattern with a modern finish.</p><div class="price-line"><span class="price-now">From ৳4,500</span><span class="price-old">৳5,000</span><span class="discount-tag">10% OFF</span></div><a class="pill" href="https://www.facebook.com/share/1A9A6SuVub/">Order / Details</a></div></article>
+    <article class="product"><img width="420" height="620" loading="lazy" decoding="async" src="suit-navy.webp" alt="Navy blue formal two-piece suit"><div class="product-info"><h3>Navy Blue Suit</h3><p>Sharp styling for formal occasions.</p><div class="price-line"><span class="price-now">From ৳4,500</span><span class="price-old">৳5,000</span><span class="discount-tag">10% OFF</span></div><a class="pill" href="https://www.facebook.com/share/1A9A6SuVub/">Order / Details</a></div></article>
+    <article class="product"><img width="420" height="620" loading="lazy" decoding="async" src="suit-black-check.webp" alt="Black check formal suit"><div class="product-info"><h3>Black Check Suit</h3><p>Distinctive dark check pattern.</p><div class="price-line"><span class="price-now">From ৳4,500</span><span class="price-old">৳5,000</span><span class="discount-tag">10% OFF</span></div><a class="pill" href="https://www.facebook.com/share/1A9A6SuVub/">Order / Details</a></div></article>
+    <article class="product"><img width="420" height="620" loading="lazy" decoding="async" src="suit-blue.webp" alt="Blue formal two-piece suit"><div class="product-info"><h3>Steel Blue Suit</h3><p>Elegant blue tone with a tailored look.</p><div class="price-line"><span class="price-now">From ৳4,500</span><span class="price-old">৳5,000</span><span class="discount-tag">10% OFF</span></div><a class="pill" href="https://www.facebook.com/share/1A9A6SuVub/">Order / Details</a></div></article>
+  </div>
+</section>
+<section class="fb-feature-row-section" aria-labelledby="shirt-collection-title">
+  <div class="section-head"><div><span class="eyebrow">ARTISAN PRINTS • EVERYDAY COMFORT</span><h2 id="shirt-collection-title">Monipuri Shirts <em style="color:var(--gold)">Collection</em></h2><p>Colourful traditional-inspired prints with a fresh everyday style.</p></div><span class="fb-collection-note">৳1,280 · 30% OFF</span></div>
+  <div class="fb-feature-row fb-shirt-row">
+    <article class="product"><img width="420" height="620" loading="lazy" decoding="async" src="monipuri-yellow.webp" alt="Yellow Monipuri printed shirt"><div class="product-info"><h3>Monipuri Shirt — Yellow</h3><p>Bold geometric motifs on a vibrant yellow base.</p><div class="price-line"><span class="price-now">৳896</span><span class="price-old">৳1,280</span><span class="discount-tag">30% OFF</span></div><a class="pill" href="https://www.facebook.com/share/1A9A6SuVub/">Order / Details</a></div></article>
+    <article class="product"><img width="420" height="620" loading="lazy" decoding="async" src="monipuri-white.webp" alt="White Monipuri printed shirt"><div class="product-info"><h3>Monipuri Shirt — White</h3><p>Light base with delicate multicolour motifs.</p><div class="price-line"><span class="price-now">৳896</span><span class="price-old">৳1,280</span><span class="discount-tag">30% OFF</span></div><a class="pill" href="https://www.facebook.com/share/1A9A6SuVub/">Order / Details</a></div></article>
+    <article class="product"><img width="420" height="620" loading="lazy" decoding="async" src="monipuri-beige.webp" alt="Beige Monipuri printed shirt"><div class="product-info"><h3>Monipuri Shirt — Beige</h3><p>Warm beige tones with traditional-style print.</p><div class="price-line"><span class="price-now">৳896</span><span class="price-old">৳1,280</span><span class="discount-tag">30% OFF</span></div><a class="pill" href="https://www.facebook.com/share/1A9A6SuVub/">Order / Details</a></div></article>
+    <article class="product"><img width="420" height="620" loading="lazy" decoding="async" src="monipuri-lime.webp" alt="Lime green Monipuri printed shirt"><div class="product-info"><h3>Monipuri Shirt — Lime</h3><p>Fresh lime shade with an all-over print.</p><div class="price-line"><span class="price-now">৳896</span><span class="price-old">৳1,280</span><span class="discount-tag">30% OFF</span></div><a class="pill" href="https://www.facebook.com/share/1A9A6SuVub/">Order / Details</a></div></article>
+  </div>
+</section>
+</div>
+<div class="fb-catalog-tools" aria-label="Product search and filters">
 <label class="fb-catalog-search"><span class="fb-sr-only">Search products</span><span aria-hidden="true">⌕</span><input id="fb-catalog-search" type="search" placeholder="Search jerseys, hoodies, tracksuits…" autocomplete="off"></label>
 <div class="fb-filter-chips" role="group" aria-label="Filter products by category">
 <button type="button" class="fb-filter-chip active" data-filter="all" aria-pressed="true">All</button><button type="button" class="fb-filter-chip" data-filter="jersey" aria-pressed="false">Jerseys</button><button type="button" class="fb-filter-chip" data-filter="tshirt" aria-pressed="false">T-shirts</button><button type="button" class="fb-filter-chip" data-filter="hoodie" aria-pressed="false">Hoodies</button><button type="button" class="fb-filter-chip" data-filter="tracksuit" aria-pressed="false">Tracksuits</button><button type="button" class="fb-filter-chip" data-filter="other" aria-pressed="false">Other Apparel</button>
