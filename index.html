@@ -1088,14 +1088,22 @@ window.setTimeout(dismiss,9000);
   if (window.__fbGa4EventsBound) return;
   window.__fbGa4EventsBound = true;
   document.addEventListener('click', function(event){
-    var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
-    if (!link) return;
-    var href = link.getAttribute('href') || '';
-    if (/wa\.me|whatsapp\.com|api\.whatsapp\.com/i.test(href)) {
-      if (typeof window.gtag === 'function') {
+    var target = event.target && event.target.closest ? event.target.closest('a[href], button, [role="button"]') : null;
+    if (!target || typeof window.gtag !== 'function') return;
+
+    if (target.id === 'fb-wa-open') {
+      window.gtag('event', 'whatsapp_help_open', {
+        event_category: 'engagement',
+        event_label: 'WhatsApp Help button'
+      });
+    }
+
+    if (target.matches && target.matches('a[href]')) {
+      var href = target.getAttribute('href') || '';
+      if (/wa\\.me|whatsapp\\.com|api\\.whatsapp\\.com/i.test(href)) {
         window.gtag('event', 'whatsapp_click', {
           event_category: 'engagement',
-          event_label: link.textContent.trim().slice(0, 80) || 'WhatsApp link',
+          event_label: target.textContent.trim().slice(0, 80) || 'WhatsApp link',
           link_url: href,
           transport_type: 'beacon'
         });
