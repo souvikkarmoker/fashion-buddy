@@ -1081,4 +1081,38 @@ a.addEventListener('ended',()=>{started=false;b.textContent='🔊 Tap to hear we
 window.setTimeout(dismiss,9000);
 })();
 </script>
+
+<!-- fb-ga4-conversion-events: WhatsApp and lead tracking -->
+<script>
+(function(){
+  if (window.__fbGa4EventsBound) return;
+  window.__fbGa4EventsBound = true;
+  document.addEventListener('click', function(event){
+    var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    if (/wa\.me|whatsapp\.com|api\.whatsapp\.com/i.test(href)) {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'whatsapp_click', {
+          event_category: 'engagement',
+          event_label: link.textContent.trim().slice(0, 80) || 'WhatsApp link',
+          link_url: href,
+          transport_type: 'beacon'
+        });
+      }
+    }
+  }, true);
+  document.addEventListener('submit', function(event){
+    var form = event.target;
+    if (!form || form.tagName !== 'FORM') return;
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'generate_lead', {
+        event_category: 'lead_generation',
+        event_label: form.id || form.getAttribute('name') || 'website_form',
+        form_id: form.id || ''
+      });
+    }
+  }, true);
+})();
+</script>
 </body></html>
