@@ -1100,7 +1100,7 @@ window.setTimeout(dismiss,9000);
 
     if (target.matches && target.matches('a[href]')) {
       var href = target.getAttribute('href') || '';
-      if (/wa\\.me|whatsapp\\.com|api\\.whatsapp\\.com/i.test(href)) {
+      if (/wa\.me|whatsapp\.com|api\.whatsapp\.com/i.test(href)) {
         window.gtag('event', 'whatsapp_click', {
           event_category: 'engagement',
           event_label: target.textContent.trim().slice(0, 80) || 'WhatsApp link',
