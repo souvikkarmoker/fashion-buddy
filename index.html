@@ -1125,4 +1125,104 @@ window.setTimeout(dismiss,9000);
   }, true);
 })();
 </script>
+
+<!-- fb-store-cart-v1: lightweight product cart + WhatsApp pre-order checkout -->
+<style id="fb-store-cart-v1">
+.fb-cart-trigger{position:relative;display:inline-flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid #c89d3b;border-radius:9px;background:#15120b;color:#ffe7a0;font:800 13px system-ui;cursor:pointer;white-space:nowrap}
+.fb-cart-count{display:grid;place-items:center;min-width:21px;height:21px;padding:0 5px;border-radius:50%;background:#e9bd55;color:#111;font-size:11px}
+.fb-add-cart{width:100%;margin-top:9px;border:1px solid #a98432;border-radius:8px;padding:11px 12px;background:#17140c;color:#ffe7a0;font:800 13px system-ui;cursor:pointer}
+.fb-add-cart:hover{background:#e9bd55;color:#111}
+.fb-cart-backdrop{position:fixed;inset:0;z-index:100010;background:#000b;opacity:0;visibility:hidden;transition:.25s}
+.fb-cart-backdrop.open{opacity:1;visibility:visible}
+.fb-cart-panel{position:fixed;z-index:100011;top:0;right:0;width:min(460px,100%);height:100dvh;overflow:auto;background:#10100d;border-left:1px solid #9a762e;box-shadow:-20px 0 60px #0009;transform:translateX(105%);transition:transform .3s ease;padding:20px;color:#f7f1df}
+.fb-cart-panel.open{transform:translateX(0)}
+.fb-cart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #40351d;padding-bottom:15px}
+.fb-cart-head h2{margin:0;font:800 25px system-ui;color:#f3c744}
+.fb-cart-close{width:38px;height:38px;border:1px solid #6e582d;border-radius:50%;background:#1a170f;color:#fff;font-size:23px;cursor:pointer}
+.fb-cart-empty{padding:32px 12px;text-align:center;color:#bcb4a1}
+.fb-cart-row{display:grid;grid-template-columns:68px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #302a1c}
+.fb-cart-row img{width:68px;height:78px;object-fit:cover;border-radius:8px;background:#1c1c18}
+.fb-cart-row h3{font:700 14px/1.35 system-ui;margin:0 0 5px}
+.fb-cart-row small{color:#e9bd55}
+.fb-cart-qty{display:flex;align-items:center;gap:8px;margin-top:8px}
+.fb-cart-qty button,.fb-cart-remove{border:1px solid #6b572c;border-radius:6px;background:#1a170f;color:#ffe7a0;padding:4px 9px;cursor:pointer}
+.fb-cart-remove{font-size:11px}
+.fb-cart-summary{padding:16px 0;border-bottom:1px solid #40351d}
+.fb-cart-total{display:flex;justify-content:space-between;gap:10px;font:800 18px system-ui;color:#f3c744}
+.fb-cart-note{color:#bcb4a1;font:12px/1.55 system-ui;margin-top:8px}
+.fb-cart-form{display:grid;gap:10px;margin-top:17px}
+.fb-cart-form h3{margin:0;color:#f3c744;font:800 17px system-ui}
+.fb-cart-form input,.fb-cart-form textarea{width:100%;border:1px solid #51452b;border-radius:8px;padding:12px;background:#080807;color:#fff;font:14px system-ui}
+.fb-cart-form textarea{min-height:75px;resize:vertical}
+.fb-cart-checkout{width:100%;border:0;border-radius:8px;padding:14px;background:linear-gradient(135deg,#ffe69a,#dba927);color:#100d05;font:900 14px system-ui;cursor:pointer}
+.fb-cart-clear{border:0;background:transparent;color:#d7c38d;text-decoration:underline;font:12px system-ui;cursor:pointer}
+.fb-cart-status{color:#f0dba7;font:12px/1.5 system-ui;min-height:18px}
+@media(max-width:600px){.fb-cart-panel{padding:16px}.fb-cart-trigger{padding:9px 11px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.fb-cart-panel,.fb-cart-backdrop{transition:none}}
+</style>
+<div class="fb-cart-backdrop" id="fb-cart-backdrop"></div>
+<aside class="fb-cart-panel" id="fb-cart-panel" role="dialog" aria-modal="true" aria-labelledby="fb-cart-title" aria-hidden="true">
+ <div class="fb-cart-head"><h2 id="fb-cart-title">Your Shopping Bag</h2><button class="fb-cart-close" id="fb-cart-close" type="button" aria-label="Close cart">×</button></div>
+ <div id="fb-cart-items" aria-live="polite"></div>
+ <div class="fb-cart-summary"><div class="fb-cart-total"><span>Estimated subtotal</span><span id="fb-cart-total">৳0</span></div><p class="fb-cart-note">Final price, customisation, advance and delivery charges will be confirmed by Fashion Buddy before production. This is a pre-order enquiry, not an instant payment or confirmed order.</p><button class="fb-cart-clear" id="fb-cart-clear" type="button">Clear bag</button></div>
+ <form class="fb-cart-form" id="fb-cart-form">
+  <h3>Checkout / Pre-order Enquiry</h3>
+  <input name="customer" autocomplete="name" placeholder="Your full name" required maxlength="80">
+  <input name="phone" type="tel" autocomplete="tel" placeholder="Phone number" required maxlength="25">
+  <input name="district" autocomplete="address-level1" placeholder="District / delivery area" required maxlength="80">
+  <textarea name="notes" placeholder="Size, colour, logo, names or other requirements (optional)" maxlength="700"></textarea>
+  <button class="fb-cart-checkout" type="submit">Continue on WhatsApp →</button>
+  <div class="fb-cart-status" id="fb-cart-status" role="status"></div>
+ </form>
+</aside>
+<script id="fb-store-cart-v1-script">
+(()=> {
+ const panel=document.getElementById('fb-cart-panel'),backdrop=document.getElementById('fb-cart-backdrop'),itemsEl=document.getElementById('fb-cart-items'),totalEl=document.getElementById('fb-cart-total'),closeBtn=document.getElementById('fb-cart-close'),form=document.getElementById('fb-cart-form'),status=document.getElementById('fb-cart-status');
+ if(!panel||panel.dataset.ready)return;panel.dataset.ready='1';
+ const KEY='fashionBuddyCartV1';let cart=[];
+ try{cart=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(cart))cart=[]}catch(e){cart=[]}
+ const money=n=>'৳'+Number(n||0).toLocaleString('en-BD');
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}};
+ const count=()=>cart.reduce((s,x)=>s+x.qty,0);
+ const trigger=document.createElement('button');trigger.type='button';trigger.className='fb-cart-trigger';trigger.innerHTML='🛍️ Bag <span class="fb-cart-count" id="fb-cart-count">0</span>';trigger.setAttribute('aria-label','Open shopping bag');
+ const nav=document.querySelector('.nav');if(nav){const cta=nav.querySelector('.pill');if(cta)cta.insertAdjacentElement('beforebegin',trigger);else nav.appendChild(trigger)}else document.body.appendChild(trigger);
+ function open(){panel.classList.add('open');backdrop.classList.add('open');panel.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';closeBtn.focus()}
+ function close(){panel.classList.remove('open');backdrop.classList.remove('open');panel.setAttribute('aria-hidden','true');document.body.style.overflow='';trigger.focus()}
+ trigger.addEventListener('click',open);closeBtn.addEventListener('click',close);backdrop.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))close()});
+ function render(){
+  const badge=document.getElementById('fb-cart-count');if(badge)badge.textContent=count();
+  if(!cart.length){itemsEl.innerHTML='<div class="fb-cart-empty">Your bag is empty.<br><br>Add products from the collection to start a pre-order.</div>';totalEl.textContent=money(0);return}
+  itemsEl.innerHTML=cart.map((x,i)=>'<div class="fb-cart-row"><img src="'+String(x.image||'').replace(/["<>]/g,'')+'" alt=""><div><h3>'+escapeHtml(x.name)+'</h3><small>'+(x.price==null?'Price on request':money(x.price)+(x.from?' · starting price':''))+'</small><div class="fb-cart-qty"><button type="button" data-qty="-1" data-index="'+i+'" aria-label="Decrease quantity">−</button><b>'+x.qty+'</b><button type="button" data-qty="1" data-index="'+i+'" aria-label="Increase quantity">+</button><button class="fb-cart-remove" type="button" data-remove="'+i+'">Remove</button></div></div><b>'+(x.price==null?'Quote':money(x.price*x.qty))+'</b></div>').join('');
+  const hasQuote=cart.some(x=>x.price==null||x.from);const total=cart.reduce((s,x)=>s+(x.price==null?0:x.price*x.qty),0);
+  totalEl.textContent=money(total)+(hasQuote?' + quote items':'');
+ }
+ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ function add(card,button){
+  const name=card.querySelector('h3')?.innerText?.trim()||'Fashion Buddy product';const priceNode=card.querySelector('.price-now,.new-price,.price-now,.price-line .price-now');const raw=priceNode?.innerText||'';const isFrom=/from/i.test(raw);const match=raw.replace(/,/g,'').match(/৳\s*(\d+(?:\.\d+)?)/);const price=match&&!isFrom?Number(match[1]):null;const img=card.querySelector('img');const image=img?.getAttribute('src')||'';const key=name+'|'+image;const found=cart.find(x=>x.key===key);
+  if(found)found.qty++;else cart.push({key,name,price,from:isFrom,image,qty:1});
+  save();render();button.textContent='✓ Added to Bag';setTimeout(()=>{button.textContent='Add to Bag +'},1300);
+ }
+ document.querySelectorAll('.product').forEach(card=>{
+  if(card.dataset.fbCartBound)return;const info=card.querySelector('.product-info');if(!info)return;
+  const name=info.querySelector('h3')?.innerText?.trim()||'';if(!name)return;
+  const b=document.createElement('button');b.type='button';b.className='fb-add-cart';b.textContent='Add to Bag +';b.addEventListener('click',()=>add(card,b));info.appendChild(b);card.dataset.fbCartBound='1';
+ });
+ itemsEl.addEventListener('click',e=>{
+  const q=e.target.closest('[data-qty]'),r=e.target.closest('[data-remove]');
+  if(q){const i=Number(q.dataset.index);if(cart[i]){cart[i].qty+=Number(q.dataset.qty);if(cart[i].qty<1)cart.splice(i,1)}}
+  if(r)cart.splice(Number(r.dataset.remove),1);save();render();
+ });
+ document.getElementById('fb-cart-clear').addEventListener('click',()=>{cart=[];save();render();status.textContent='Bag cleared.'});
+ form.addEventListener('submit',e=>{
+  e.preventDefault();if(!cart.length){status.textContent='Please add at least one product first.';return}
+  const d=new FormData(form),name=d.get('customer').trim(),phone=d.get('phone').trim(),district=d.get('district').trim(),notes=d.get('notes').trim();
+  const lines=cart.map((x,i)=>(i+1)+'. '+x.name+' — Qty: '+x.qty+' — '+(x.price==null?'Price to be quoted':(x.from?'Starting from ':'')+money(x.price)+(x.price!=null&&!x.from?' each':'')));
+  const total=cart.reduce((s,x)=>s+(x.price==null?0:x.price*x.qty),0),hasQuote=cart.some(x=>x.price==null||x.from);
+  const message=['Hello Fashion Buddy! I would like to place a pre-order enquiry.','',...lines,'','Estimated subtotal: '+money(total)+(hasQuote?' (excluding quote/starting-price items)':''),'Name: '+name,'Phone: '+phone,'District / delivery area: '+district,notes?'Requirements: '+notes:'','Please confirm availability, final quotation, advance payment and delivery details.'].filter(Boolean).join('\n');
+  status.textContent='Opening WhatsApp to send your enquiry…';window.open('https://wa.me/8801867384712?text='+encodeURIComponent(message),'_blank','noopener');
+ });
+ render();
+})();
+</script>
+
 </body></html>
