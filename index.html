@@ -514,7 +514,7 @@ h1,h2,h3,h4,.section-head h2,.custom h2,.order-box h2{font-family:var(--fb-displ
 footer{font-family:var(--fb-body)!important}
 @media(max-width:600px){.hero h1{font-size:clamp(42px,11vw,64px);letter-spacing:-.07em}.section-head h2,.custom h2{letter-spacing:-.06em}.eyebrow{font-size:10px;letter-spacing:.14em}.pill,.ghost{font-size:12px}}
 </style>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"></noscript><style id="fb-clean-type-system">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><!-- Font stylesheet is loaded asynchronously by the media=print preload above. --></noscript><style id="fb-clean-type-system">
 /* Clean digital typography: one consistent Latin family, Bengali-friendly fallback */
 html,body,button,input,textarea,select{font-family:'Space Grotesk','Noto Sans Bengali',sans-serif!important;letter-spacing:0!important}
 h1,h2,h3,h4,h5,h6,.hero h1,.section-head h2,.page-title{font-family:'Space Grotesk','Noto Sans Bengali',sans-serif!important;font-weight:700!important;letter-spacing:-.025em!important;line-height:1.2}
@@ -607,6 +607,34 @@ footer{border-top:1px solid #26708d!important;color:#a8bfd2!important}
 <!-- Google AdSense site verification / ads -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6871741486627080" crossorigin="anonymous"></script>
 <meta name="google-adsense-account" content="ca-pub-6871741486627080">
+
+<style id="fb-performance-v2">
+/* Faster rendering: keep off-screen product sections out of the initial render work. */
+@supports (content-visibility:auto){
+ #fb-product-grid>.product,.fb-feature-row-section,.trust-item{content-visibility:auto;contain-intrinsic-size:auto 440px}
+}
+#fb-product-grid>.product{contain:layout paint style}
+.product img{background:#171917}
+img{max-width:100%}
+@media(prefers-reduced-motion:no-preference){
+ /* Remove perpetual decorative animation; retain quick interaction feedback. */
+ .hero{animation:none!important}
+ .hero:after{animation:none!important;opacity:0!important}
+ .eyebrow{animation:none!important}
+ .product,.category,.pill{transition-duration:.16s}
+}
+@media(hover:none){
+ .product:hover{transform:none}
+ .product:hover img{transform:none;filter:none}
+ .category:hover{transform:none;box-shadow:none}
+ .pill:hover{transform:none;box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+
 </head>
 <body><div class="announcement">✦ WHOLESALE & PRE-ORDER APPAREL · MADE TO ORDER · DELIVERY ACROSS BANGLADESH ✦</div>
 <header class="wrap nav"><a class="logo" href="#"><img src="logo.webp" width="300" height="88" alt="Fashion Buddy logo" decoding="async"></a><nav class="navlinks"><a href="#">Home</a><a href="#collection">Products</a><a href="#preorder-process">Pre-order Process</a><a href="#size-chart">Size Chart</a><a href="#order-rules">Wholesale Rules</a><a href="#custom">Custom Design</a><a href="/jersey-studio.html">Jersey Studio</a><a href="/reviews.html">Reviews</a><a href="#about">Why Fashion Buddy</a><a href="/advertise.html">Advertise</a></nav><a class="pill" href="https://www.facebook.com/share/1A9A6SuVub/">Order / Contact ↗</a></header>
@@ -1071,7 +1099,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 <div class="fb-w-mark" aria-hidden="true">✦</div><div class="fb-w-tag">Welcome to Fashion Buddy</div>
 <h2 id="fb-welcome-title">Wear Your Identity.</h2><p>Premium custom apparel made to express your identity.</p>
 <button id="fb-welcome-voice" type="button">🔊 Tap to hear welcome</button></div></div>
-<audio id="fb-welcome-audio" preload="auto" playsinline src="/ElevenLabs_2026-11-30T18_57_54_Viraj%20-%20Rich%2C%20Confident%20and%20Expressive_eleven_v4_%2011.mp3"></audio>
+<audio id="fb-welcome-audio" preload="none" playsinline src="/ElevenLabs_2026-11-30T18_57_54_Viraj%20-%20Rich%2C%20Confident%20and%20Expressive_eleven_v4_%2011.mp3"></audio>
 <script>
 (()=>{const o=document.getElementById('fb-welcome-overlay'),card=document.getElementById('fb-welcome-card'),c=document.getElementById('fb-welcome-close'),b=document.getElementById('fb-welcome-voice'),a=document.getElementById('fb-welcome-audio');if(!o||!a||!b||!card)return;let gone=false,started=false;
 function dismiss(){if(gone)return;gone=true;o.style.transition='opacity .35s,transform .35s';o.style.opacity='0';o.style.transform='translateY(-12px)';window.setTimeout(()=>o.remove(),360)}
