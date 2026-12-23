@@ -1366,7 +1366,7 @@ window.setTimeout(dismiss,9000);
   if(found)found.qty++;else cart.push({key,name,price,from:isFrom,image,size,qty:1});
   save();render();button.textContent='✓ Added to Bag';setTimeout(()=>{button.textContent='Add to Bag +'},1300);
  }
- document.addEventListener('fb:add-selected',e=>{const card=e.detail?.card;if(!card)return;const button=card.querySelector('.fb-add-cart');if(button)add(card,button,e.detail.size)});
+ document.addEventListener('fb:add-selected',e=>{const card=e.detail?.card;if(!card)return;const button=card.querySelector('.fb-add-cart')||{textContent:'Add to Bag +'};add(card,button,e.detail.size);});
  document.querySelectorAll('.product').forEach(card=>{
   if(card.dataset.fbCartBound)return;const info=card.querySelector('.product-info');if(!info)return;
   const name=info.querySelector('h3')?.innerText?.trim()||'';if(!name)return;
@@ -1423,7 +1423,7 @@ window.setTimeout(dismiss,9000);
    const sizeLabel=document.createElement('label');sizeLabel.textContent='Size / option';sizeLabel.style.cssText='display:block;margin:12px 0 6px;color:#f3c744;font:700 13px system-ui';
    const sizeSelect=document.createElement('select');sizeSelect.setAttribute('aria-label','Choose size or option');sizeSelect.style.cssText='display:block;width:100%;padding:12px;border:1px solid #6e582d;border-radius:8px;background:#10100d;color:#fff4d7;font:14px system-ui';
    [['','Choose size / option'],['XS','XS'],['S','S'],['M','M'],['L','L'],['XL','XL'],['XXL','XXL'],['Custom','Custom size (confirm on WhatsApp)'],['N/A','No size needed']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;sizeSelect.appendChild(o)});cta.append(sizeLabel,sizeSelect);
-   const add=info.querySelector('.fb-add-cart');if(add){const clone=document.createElement('button');clone.type='button';clone.className='fb-cart-checkout';clone.style.marginTop='12px';clone.textContent='Add to Shopping Bag';clone.addEventListener('click',()=>{if(!sizeSelect.value){sizeSelect.focus();sizeSelect.style.borderColor='#f3c744';return;}const bagTrigger=document.querySelector('.fb-cart-trigger');if(bagTrigger){const event=new CustomEvent('fb:add-selected',{detail:{card,size:sizeSelect.value}});document.dispatchEvent(event)}close()});cta.appendChild(clone)}
+   const clone=document.createElement('button');clone.type='button';clone.className='fb-cart-checkout';clone.style.marginTop='12px';clone.textContent='Add to Shopping Bag';clone.addEventListener('click',()=>{if(!sizeSelect.value){sizeSelect.focus();sizeSelect.style.borderColor='#f3c744';return;}document.dispatchEvent(new CustomEvent('fb:add-selected',{detail:{card,size:sizeSelect.value}}));clone.textContent='✓ Added to Shopping Bag';setTimeout(close,450)});cta.appendChild(clone);
    const contact=document.createElement('a');contact.href='https://wa.me/8801867384712?text='+encodeURIComponent('Hello Fashion Buddy, please share details for: '+title);contact.target='_blank';contact.rel='noopener';contact.className='ghost';contact.style.display='inline-flex';contact.style.marginTop='9px';contact.textContent='Ask about this product';cta.appendChild(contact);
    modal.classList.add('open');document.body.style.overflow='hidden';modal.querySelector('.fb-quick-close').focus();
   });info.appendChild(q)}
