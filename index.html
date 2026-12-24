@@ -1546,3 +1546,63 @@ footer>div:first-child>img,.fb-footer-brand img{width:180px!important;height:aut
 @media(max-width:800px){.logo img{width:clamp(132px,34vw,160px)!important}}
 @media(max-width:520px){.logo img{width:132px!important}.nav{gap:10px}.fb-footer-brand img{width:160px!important}}
 </style>
+
+
+<style id="fb-product-detail-v1-style">
+.fb-product-detail-trigger{display:block;width:100%;margin-top:8px;padding:11px 12px;border:1px solid #8d7445;background:transparent;color:#ead8ad;border-radius:0;font:700 10px/1.2 inherit;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.fb-product-detail-trigger:hover{background:#e0c27e;color:#111}
+.fb-product-detail{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.88);backdrop-filter:blur(10px)}
+.fb-product-detail.open{display:flex}
+.fb-product-detail-dialog{position:relative;width:min(980px,100%);max-height:min(90vh,900px);overflow:auto;display:grid;grid-template-columns:1fr 1fr;background:#11100d;border:1px solid #8d7445;color:#f7f0df}
+.fb-product-detail-media{background:#191713;min-height:420px;display:flex;align-items:center;justify-content:center}
+.fb-product-detail-media img{width:100%;height:100%;max-height:680px;object-fit:contain}
+.fb-product-detail-copy{padding:clamp(22px,4vw,48px);align-self:center}
+.fb-product-detail-kicker{color:#d8bd7d;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.fb-product-detail-copy h2{font:500 clamp(27px,3.2vw,42px)/1.1 Georgia,serif;margin:14px 0}
+.fb-product-detail-price{font-size:22px;color:#e6c985;font-weight:800;margin:12px 0}
+.fb-product-detail-copy p{color:#bdb5a5;line-height:1.8;font-size:14px}
+.fb-product-detail-note{margin:18px 0;padding:13px;border-top:1px solid #40351f;border-bottom:1px solid #40351f;color:#d4c6a7;font-size:12px;line-height:1.7}
+.fb-product-detail-copy label{display:block;color:#e5d3a8;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin:15px 0 7px}
+.fb-product-detail-copy select{width:100%;padding:13px;background:#080807;color:#f8f0df;border:1px solid #6c5732;border-radius:0}
+.fb-product-detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.fb-product-detail-actions button,.fb-product-detail-actions a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:12px;text-align:center;border:1px solid #d8bd7d;background:#d8bd7d;color:#15120b;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.fb-product-detail-actions a{background:transparent;color:#ead8ad;text-decoration:none}
+.fb-product-detail-close{position:absolute;right:12px;top:12px;z-index:2;width:38px;height:38px;border:1px solid #8d7445;background:#080807;color:#f4e7c7;font-size:24px;cursor:pointer}
+@media(max-width:700px){.fb-product-detail{padding:10px;align-items:flex-end}.fb-product-detail-dialog{grid-template-columns:1fr;max-height:94vh}.fb-product-detail-media{min-height:0;height:38vh}.fb-product-detail-media img{max-height:38vh}.fb-product-detail-copy{padding:20px}.fb-product-detail-copy h2{font-size:28px}.fb-product-detail-actions{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.fb-product-detail-dialog{animation:fbDetailIn .25s ease both}@keyframes fbDetailIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
+</style>
+<script id="fb-product-detail-v1-script">
+(()=> {
+ const grid=document.getElementById('fb-product-grid');if(!grid||grid.dataset.detailV1)return;grid.dataset.detailV1='1';
+ const modal=document.createElement('div');modal.className='fb-product-detail';modal.id='fb-product-detail';
+ modal.innerHTML='<section class="fb-product-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="fb-product-detail-title"><button class="fb-product-detail-close" type="button" aria-label="Close product details">×</button><div class="fb-product-detail-media"><img alt=""></div><div class="fb-product-detail-copy"><span class="fb-product-detail-kicker">Fashion Buddy / Product Details</span><h2 id="fb-product-detail-title"></h2><div class="fb-product-detail-price"></div><p class="fb-product-detail-description"></p><div class="fb-product-detail-note">Made-to-order and pre-order enquiries are welcome. Final availability, customisation, price and delivery details are confirmed before production.</div><label for="fb-product-detail-size">Choose size / option</label><select id="fb-product-detail-size"><option value="">Select size / option</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>Custom size</option><option>No size needed</option></select><div class="fb-product-detail-actions"><button type="button" class="fb-product-detail-add">Add to Shopping Bag</button><a class="fb-product-detail-whatsapp" target="_blank" rel="noopener">Ask on WhatsApp</a></div></div></section>';
+ document.body.appendChild(modal);
+ const close=()=>{modal.classList.remove('open');document.body.style.overflow=''};
+ modal.querySelector('.fb-product-detail-close').addEventListener('click',close);
+ modal.addEventListener('click',e=>{if(e.target===modal)close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()});
+ let activeCard=null;
+ grid.querySelectorAll('.product').forEach(card=>{
+  const info=card.querySelector('.product-info');if(!info||info.querySelector('.fb-product-detail-trigger'))return;
+  const btn=document.createElement('button');btn.type='button';btn.className='fb-product-detail-trigger';btn.textContent='View product details';
+  btn.addEventListener('click',()=>{
+   activeCard=card;const title=info.querySelector('h3')?.textContent?.trim()||'Fashion Buddy Apparel';
+   const img=card.querySelector('img');const src=img?.currentSrc||img?.src||'';
+   const desc=info.querySelector('p')?.textContent?.trim()||'Explore this Fashion Buddy design. Contact us to confirm fabric, sizing, customisation and bulk-order options.';
+   const price=info.querySelector('.price-now,.new-price,.price-line .price-now')?.textContent?.trim()||'Price on request';
+   const image=modal.querySelector('.fb-product-detail-media img');image.src=src;image.alt=img?.alt||title;
+   modal.querySelector('#fb-product-detail-title').textContent=title;
+   modal.querySelector('.fb-product-detail-price').textContent=price;
+   modal.querySelector('.fb-product-detail-description').textContent=desc;
+   modal.querySelector('#fb-product-detail-size').value='';
+   modal.querySelector('.fb-product-detail-whatsapp').href='https://wa.me/8801867384712?text='+encodeURIComponent('Hello Fashion Buddy, I am interested in '+title+'. Please share current availability, price, sizes and customisation details.');
+   modal.classList.add('open');document.body.style.overflow='hidden';modal.querySelector('.fb-product-detail-close').focus();
+  });
+  info.appendChild(btn);
+ });
+ modal.querySelector('.fb-product-detail-add').addEventListener('click',()=>{
+  const size=modal.querySelector('#fb-product-detail-size').value;if(!size){modal.querySelector('#fb-product-detail-size').focus();return}
+  if(activeCard){document.dispatchEvent(new CustomEvent('fb:add-selected',{detail:{card:activeCard,size}}));modal.querySelector('.fb-product-detail-add').textContent='✓ Added to Bag';setTimeout(()=>{modal.querySelector('.fb-product-detail-add').textContent='Add to Shopping Bag';close()},500)}
+ });
+})();
+</script>
