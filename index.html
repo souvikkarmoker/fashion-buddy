@@ -895,7 +895,7 @@ footer a:hover{color:var(--gold2)}
 .fb-hoodie-sleeve.left{left:13%;transform:rotate(7deg)}.fb-hoodie-sleeve.right{right:13%;transform:rotate(-7deg)}
 @media(max-width:600px){.fb-ivory-burgundy-card{grid-template-columns:1fr}.fb-ivory-burgundy-visual{min-height:300px}}
 </style>
-<div class="fb-catalog-tools" aria-label="Product search and filters">
+<div class="fb-gender-nav" id="fb-gender-nav" role="group" aria-label="Shop by collection"><span class="fb-gender-label">Shop collection</span><button type="button" data-gender="all" aria-pressed="true">All</button><button type="button" data-gender="men" aria-pressed="false">Men</button><button type="button" data-gender="women" aria-pressed="false">Women</button></div>\n<div class="fb-catalog-tools" aria-label="Product search and filters">
 <label class="fb-catalog-search"><span class="fb-sr-only">Search products</span><span aria-hidden="true">⌕</span><input id="fb-catalog-search" type="search" placeholder="Search jerseys, hoodies, tracksuits…" autocomplete="off"></label>
 <div class="fb-filter-chips" role="group" aria-label="Filter products by category">
 <button type="button" class="fb-filter-chip active" data-filter="all" aria-pressed="true">All</button><button type="button" class="fb-filter-chip" data-filter="jersey" aria-pressed="false">Jerseys</button><button type="button" class="fb-filter-chip" data-filter="tshirt" aria-pressed="false">T-shirts</button><button type="button" class="fb-filter-chip" data-filter="hoodie" aria-pressed="false">Hoodies</button><button type="button" class="fb-filter-chip" data-filter="tracksuit" aria-pressed="false">Tracksuits</button><button type="button" class="fb-filter-chip" data-filter="other" aria-pressed="false">Other Apparel</button>
@@ -1205,7 +1205,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
  const categories=[{key:'jersey',re:/jersey|football|barcelona|photographer.*cinematographer/i},{key:'tshirt',re:/t.?shirt|tee/i},{key:'hoodie',re:/hoodie/i},{key:'tracksuit',re:/tracksuit/i}];
  cards.forEach(card=>{const text=card.innerText||'';const found=categories.filter(x=>x.re.test(text)).map(x=>x.key);card.dataset.categories=found.length?found.join(' '):'other';const img=card.querySelector(':scope > img');if(img){img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','Enlarge '+(card.querySelector('h3')?.textContent||img.alt||'product image'))}});
  const empty=document.createElement('div');empty.className='fb-no-results';empty.hidden=true;empty.textContent='No matching products found. Try another search or reset the filters.';grid.appendChild(empty);
- let active='all';function apply(){const q=(search.value||'').trim().toLocaleLowerCase();let visible=0;cards.forEach(card=>{const cats=(card.dataset.categories||'').split(' ');const mc=active==='all'||cats.includes(active);const mt=!q||(card.innerText+' '+[...card.querySelectorAll('img')].map(i=>i.alt).join(' ')).toLocaleLowerCase().includes(q);const show=mc&&mt;card.hidden=!show;if(show)visible++});empty.hidden=visible!==0;count.textContent='Showing '+visible+' of '+cards.length+' products'}
+ let active='all',genderActive='all';function apply(){const q=(search.value||'').trim().toLocaleLowerCase();let visible=0;cards.forEach(card=>{const cats=(card.dataset.categories||'').split(' ');const mc=active==='all'||cats.includes(active);const words=(card.innerText+' '+[...card.querySelectorAll('img')].map(i=>i.alt).join(' ')).toLocaleLowerCase();const isWomen=/women|woman|ladies|lady|boutique|three piece|three-piece|salwar|kurti/.test(words);const isMen=/men|man|mens|men’s|shirt|suit/.test(words);const mg=genderActive==='all'||(genderActive==='women'?isWomen:genderActive==='men'?!isWomen&&(isMen||!isWomen):!isWomen&&!isMen);const mt=!q||words.includes(q);const show=mc&&mg&&mt;card.hidden=!show;if(show)visible++});empty.hidden=visible!==0;count.textContent='Showing '+visible+' of '+cards.length+' products'}
  chips.forEach(chip=>chip.addEventListener('click',()=>{active=chip.dataset.filter||'all';chips.forEach(b=>{const on=b===chip;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});apply()}));
  search.addEventListener('input',apply);reset.addEventListener('click',()=>{active='all';search.value='';chips.forEach(b=>{const on=b.dataset.filter==='all';b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});apply();search.focus()});apply();
  const lightbox=document.getElementById('fb-product-lightbox'),large=lightbox.querySelector('img'),caption=lightbox.querySelector('.fb-lightbox-caption'),close=lightbox.querySelector('.fb-lightbox-close');let lastFocus=null;
@@ -1508,7 +1508,26 @@ footer img,.fb-footer-brand img{background:transparent!important;border:0!import
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
-</body></html>
+
+<style id="fb-collection-navigation-v2">
+.fb-gender-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:15px 0;border-top:1px solid #3c3323;border-bottom:1px solid #3c3323}
+.fb-gender-nav .fb-gender-label{font-size:10px;letter-spacing:.18em;color:#cbb47e;text-transform:uppercase;margin-right:8px}
+.fb-gender-nav button{appearance:none;border:1px solid #63502e;background:transparent;color:#eee5d3;padding:11px 20px;border-radius:0;font:600 10px/1.2 inherit;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.fb-gender-nav button[aria-pressed=true],.fb-gender-nav button:hover{background:#ddc17f;color:#12100a;border-color:#ddc17f}
+.fb-editorial-story{display:grid;grid-template-columns:1.05fr .95fr;gap:0;margin:64px auto 70px;max-width:1320px;background:#12110e;border:1px solid #4b3c24}
+.fb-editorial-story .story-copy{padding:clamp(26px,5vw,65px);display:flex;flex-direction:column;justify-content:center}
+.fb-editorial-story .story-kicker{font-size:10px;letter-spacing:.22em;color:#d7b66b;text-transform:uppercase}
+.fb-editorial-story h2{font:500 clamp(32px,4vw,54px)/1.05 Georgia,serif;letter-spacing:-.03em;margin:17px 0}
+.fb-editorial-story p{color:#bdb5a5;line-height:1.85;max-width:520px;font-size:14px}
+.fb-editorial-story a{display:inline-flex;align-self:flex-start;margin-top:16px;padding:14px 20px;background:#d9bd7c;color:#15120b;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.fb-editorial-story .story-visual{min-height:350px;background:linear-gradient(90deg,rgba(8,8,7,.12),rgba(8,8,7,.02)),url('/tracksuit-blue.webp') center/cover no-repeat}
+@media(max-width:700px){.fb-editorial-story{grid-template-columns:1fr;margin:42px 5%}.fb-editorial-story .story-visual{min-height:230px;grid-row:1}.fb-gender-nav{gap:7px}.fb-gender-nav button{padding:10px 13px}}
+</style>
+
+<script id="fb-gender-collection-filter">
+(()=>{const nav=document.getElementById('fb-gender-nav');if(!nav)return;const grid=document.getElementById('fb-product-grid');if(!grid)return;const search=document.getElementById('fb-catalog-search');const chips=[...document.querySelectorAll('.fb-filter-chip')];const cards=[...grid.querySelectorAll('.product')];const count=document.getElementById('fb-product-count');const empty=document.getElementById('fb-product-empty');let activeCategory='all',activeGender='all';function run(){const q=(search?.value||'').trim().toLocaleLowerCase();let n=0;cards.forEach(card=>{const words=(card.innerText+' '+[...card.querySelectorAll('img')].map(i=>i.alt).join(' ')).toLocaleLowerCase();const cats=(card.dataset.categories||'').split(' ');const categoryOk=activeCategory==='all'||cats.includes(activeCategory);const women=/women|woman|ladies|lady|boutique|three piece|three-piece|salwar|kurti/.test(words);const men=/men|man|mens|men’s|shirt|suit/.test(words);const genderOk=activeGender==='all'||(activeGender==='women'?women:!women);const searchOk=!q||words.includes(q);const show=categoryOk&&genderOk&&searchOk;card.hidden=!show;if(show)n++});if(count)count.textContent='Showing '+n+' of '+cards.length+' products';if(empty)empty.hidden=n!==0;}nav.addEventListener('click',e=>{const b=e.target.closest('button[data-gender]');if(!b)return;activeGender=b.dataset.gender;nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));run()});chips.forEach(b=>b.addEventListener('click',()=>{activeCategory=b.dataset.filter;run()}));search?.addEventListener('input',run);document.getElementById('fb-filter-reset')?.addEventListener('click',()=>{activeGender='all';nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.gender==='all')));run()});run()})();
+</script>
+\n</body></html>
 <style id="fb-premium-gold-logo">
 .logo{background:#050505!important;border:1px solid rgba(212,175,55,.55)!important;border-radius:8px!important;padding:4px 7px!important;box-shadow:0 4px 18px rgba(212,175,55,.12)!important}
 .logo img{width:clamp(118px,28vw,158px)!important;height:auto!important;max-height:42px!important;object-fit:contain!important;object-position:center!important}
