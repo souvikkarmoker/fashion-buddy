@@ -1606,3 +1606,32 @@ footer>div:first-child>img,.fb-footer-brand img{width:180px!important;height:aut
  });
 })();
 </script>
+
+
+<style id="fb-size-guide-v1">
+.fb-detail-utility{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.fb-detail-utility button{border:0;border-bottom:1px solid #8c7448;background:transparent;color:#e4ca91;padding:8px 0;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.fb-size-guide-panel{display:none;margin-top:12px;padding:15px;background:#17150f;border:1px solid #66512f;color:#e9dfc8;font-size:12px;line-height:1.7}
+.fb-size-guide-panel.open{display:block}
+.fb-size-guide-panel h3{margin:0 0 8px;color:#e7ca8d;font:500 19px Georgia,serif}
+.fb-size-guide-panel ol{padding-left:18px;margin:8px 0}
+.fb-size-guide-panel .fb-guide-caution{color:#c8b58d;font-size:11px;margin-top:10px}
+.fb-detail-zoom{position:absolute;left:12px;bottom:12px;border:1px solid #8d7445;background:#090907d9;color:#f3dfb2;padding:9px 12px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:zoom-in}
+.fb-detail-image-viewer{position:fixed;inset:0;z-index:10070;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.96)}
+.fb-detail-image-viewer.open{display:flex}
+.fb-detail-image-viewer img{max-width:95vw;max-height:90vh;object-fit:contain}
+.fb-detail-image-viewer button{position:absolute;right:18px;top:18px;width:42px;height:42px;background:#111;color:#f4dfb0;border:1px solid #947646;font-size:24px}
+</style>
+<script id="fb-size-guide-v1-script">
+(()=>{const modal=document.getElementById('fb-product-detail');if(!modal||modal.dataset.guideV1)return;modal.dataset.guideV1='1';
+const copy=modal.querySelector('.fb-product-detail-copy');
+const utility=document.createElement('div');utility.className='fb-detail-utility';utility.innerHTML='<button type="button" class="fb-guide-toggle">Size & Fit Guide</button><button type="button" class="fb-zoom-open">View Larger Image ↗</button>';
+const guide=document.createElement('section');guide.className='fb-size-guide-panel';guide.innerHTML='<h3>Find your best fit</h3><p>For the most accurate fit, compare a garment you already own with the product measurements confirmed by our team.</p><ol><li>Lay your favourite T-shirt or jersey flat on a smooth surface.</li><li>Measure chest width from armpit to armpit.</li><li>Measure body length from the highest shoulder point to the hem.</li><li>Share these measurements with Fashion Buddy before confirming your order.</li></ol><p class="fb-guide-caution">Fit can vary by product, fabric and cut. This guide is for measuring only; please confirm the exact size chart for your selected item before production.</p>';
+const sizeLabel=copy.querySelector('label[for="fb-product-detail-size"]');sizeLabel.before(utility);sizeLabel.before(guide);
+utility.querySelector('.fb-guide-toggle').addEventListener('click',()=>{guide.classList.toggle('open');utility.querySelector('.fb-guide-toggle').setAttribute('aria-expanded',String(guide.classList.contains('open')))});
+const viewer=document.createElement('div');viewer.className='fb-detail-image-viewer';viewer.innerHTML='<button type="button" aria-label="Close image">×</button><img alt="">';document.body.appendChild(viewer);
+const closeViewer=()=>viewer.classList.remove('open');viewer.querySelector('button').addEventListener('click',closeViewer);viewer.addEventListener('click',e=>{if(e.target===viewer)closeViewer()});
+utility.querySelector('.fb-zoom-open').addEventListener('click',()=>{const src=modal.querySelector('.fb-product-detail-media img').src;const img=viewer.querySelector('img');img.src=src;img.alt=modal.querySelector('#fb-product-detail-title').textContent;viewer.classList.add('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeViewer()});
+})();
+</script>
