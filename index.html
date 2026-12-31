@@ -1584,11 +1584,14 @@ footer img,.fb-footer-brand img{background:transparent!important;border:0!import
   closeButtons.forEach(function(button){button.addEventListener('click',closePopup);});
   popup.addEventListener('click',function(e){if(e.target===popup)closePopup();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&popup.classList.contains('fb-ny-open'))closePopup();});
-  speak.addEventListener('click',function(){
+  var voiceStarted=false;
+  function playGreeting(){
+    if(voiceStarted)return;
     if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){
       note.textContent='এই ব্রাউজারে বাংলা ভয়েস সুবিধা পাওয়া যাচ্ছে না।';
       return;
     }
+    voiceStarted=true;
     window.speechSynthesis.cancel();
     var message='ফ্যাশন বাডির পক্ষ থেকে আপনাকে জানাই শুভ নববর্ষ দুই হাজার সাতাশ। নতুন বছর আপনার জীবনে বয়ে আনুক আনন্দ, সুস্বাস্থ্য, সাফল্য ও অফুরন্ত সম্ভাবনা। আমাদের সঙ্গে থাকার জন্য আন্তরিক ধন্যবাদ।';
     var utterance=new SpeechSynthesisUtterance(message);
@@ -1601,11 +1604,13 @@ footer img,.fb-footer-brand img{background:transparent!important;border:0!import
     if(bengaliVoice)utterance.voice=bengaliVoice;
     utterance.onstart=function(){note.textContent='বাংলা শুভেচ্ছা চলছে…';};
     utterance.onend=function(){note.textContent='শুভ নববর্ষ ২০২৭!';};
-    utterance.onerror=function(){note.textContent='বাংলা ভয়েস চালু হয়নি। ডিভাইসের Text-to-Speech সেটিংসে বাংলা ভয়েস যোগ করে আবার চেষ্টা করুন।';};
-    window.speechSynthesis.speak(utterance);
-  });
+    utterance.onerror=function(){voiceStarted=false;note.textContent='অটো ভয়েস ব্লক হয়েছে। বাংলা শুভেচ্ছা শুনুন বাটনে চাপ দিন।';};
+    try{window.speechSynthesis.speak(utterance);}
+    catch(error){voiceStarted=false;note.textContent='অটো ভয়েস চালু হয়নি। বাংলা শুভেচ্ছা শুনুন বাটনে চাপ দিন।';}
+  }
+  speak.addEventListener('click',function(){voiceStarted=false;playGreeting();});
   window.addEventListener('pagehide',function(){if(window.speechSynthesis)window.speechSynthesis.cancel();});
-  window.setTimeout(function(){popup.classList.add('fb-ny-open');},850);
+  window.setTimeout(function(){popup.classList.add('fb-ny-open');playGreeting();},850);
 })();
 </script>
 </body></html>
